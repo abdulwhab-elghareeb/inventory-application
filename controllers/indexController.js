@@ -22,7 +22,22 @@ async function getGenreGames(req, res) {
   });
 }
 
+async function newGameGet(req, res) {
+  const genres = await db.getAllGenres();
+  const developers = await db.getAllDevelopers();
+  res.render("./pages/newGame", { title: "New Game", genres, developers });
+}
+
+async function newGamePost(req, res) {
+  const { gameName, releaseDate, developer, genre } = req.body;
+  await db.addGame(gameName, releaseDate, developer, genre);
+
+  res.redirect("/");
+}
+
 module.exports = {
   getAllGames,
   getGenreGames,
+  newGameGet,
+  newGamePost,
 };
