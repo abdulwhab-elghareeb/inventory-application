@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<main>
+  <h1>Add Game</h1>
+  <form action=<%= action %> method="post">
+    <div>
+      <label for="gameName">Game Name</label>
+      <input type="text" name="gameName" id="gameName" required value="<%= locals.game && game.game_name %>"/>
+    </div>
+
+    <div>
+      <label for="releaseDate">Release Date</label>
+      <input 
+      type="date" 
+      name="releaseDate" 
+      id="releaseDate" 
+      value="<%= locals.game && game.release_date.replaceAll("/", "-") %>"
+      required 
+      />
+    </div>
+
+    <fieldset>
+      <legend>Game Developers</legend>
+      <% for (dev of developers) { %>
+      <div>
+        <input 
+        type="checkbox" 
+        name="developer" 
+        id="<%= dev.developer_name %>" 
+        value="<%= dev.developer_name %>" 
+        <%= locals.game && game.developers.includes(dev.developer_name) ? "checked" : null %>
+        />
+        <label for="<%= dev.developer_name %>"><%= dev.developer_name %></label>
+      </div>
+      <% } %>
+    </fieldset>
+
+    <fieldset>
+      <legend>Game Genres</legend>
+      <% for (genre of genres) { %>
+      <div>
+        <input 
+        type="checkbox" 
+        name="genre" 
+        id="<%= genre.genre_name %>"
+        value="<%= genre.genre_name %>" 
+        <%= locals.game && game.genres.includes(genre.genre_name) ? "checked" : null %>
+        />
+        <label for="<%= genre.genre_name %>" ><%= genre.genre_name %></label>
+      </div>
+      <% } %>
+    </fieldset>
+    <button type="submit">submit</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>
