@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<main>
+  <ul>
+    <% for(const game of games) { %>
+      <li>
+        <p>  
+          <%= game.game_name %>
+        </p>
+        <p>
+          <%= game.release_date %>
+        </p>
+      </li>
+    <% } %>
+  </ul>
+</main>
+<%- include('../partials/footer') %>
