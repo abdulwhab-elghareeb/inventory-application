@@ -11,6 +11,28 @@ async function getAllGames() {
   return rows;
 }
 
+async function getAllGenres() {
+  const { rows } = await pool.query(`SELECT genre_name FROM genre`);
+  return rows;
+}
+
+async function getGenreGames(genre) {
+  const { rows } = await pool.query(
+    `
+  SELECT DISTINCT
+    game_name
+  FROM
+    genre_games
+    JOIN game ON game.id = game_id
+    JOIN genre ON genre.id = genre_id
+    WHERE genre_name = ($1);
+  `,
+    [genre],
+  );
+  return rows;
+}
 module.exports = {
   getAllGames,
+  getAllGenres,
+  getGenreGames,
 };
