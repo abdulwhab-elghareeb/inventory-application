@@ -9,7 +9,13 @@ const validateGenreFields = [
     .notEmpty()
     .withMessage("Genre name can not be empty")
     .isLength({ min: 2, max: 100 })
-    .withMessage("Length must be between 2 and 100 characters"),
+    .withMessage("Length must be between 2 and 100 characters")
+    .custom(async (value) => {
+      if (await db.doesGenreExist(value)) {
+        throw new Error("Must be unique");
+      }
+    })
+    .withMessage("Genre name must be unique"),
 ];
 
 async function getAllGenres(req, res) {
@@ -77,6 +83,8 @@ const updateGenrePost = [
     const { genreName, games, referer } = req.body;
 
     const errors = validationResult(req);
+    // Ignore unique name error
+    errors.errors = errors.errors.filter((err) => !err.msg.includes("unique"));
 
     if (!errors.isEmpty()) {
       const genre = await db.getGenre(genreId);
