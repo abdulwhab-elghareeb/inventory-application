@@ -149,6 +149,17 @@ async function addDevelopersToGame(developers, gameId = null, gameName = null) {
   });
 }
 
+async function deleteGame(id) {
+  const client = await pool.connect();
+
+  // Split them into multiple statements; because parameter values are not carried between each
+  await client.query("DELETE FROM developer_games WHERE game_id = ($1)", [id]);
+  await client.query("DELETE FROM genre_games WHERE game_id = ($1)", [id]);
+  await client.query("DELETE FROM game WHERE id = ($1)", [id]);
+
+  client.release();
+}
+
 module.exports = {
   getAllGames,
   getAllGenres,
@@ -157,4 +168,5 @@ module.exports = {
   addGame,
   getGame,
   updateGame,
+  deleteGame,
 };

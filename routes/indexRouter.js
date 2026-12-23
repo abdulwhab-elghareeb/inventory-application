@@ -3,10 +3,11 @@ const indexController = require("../controllers/indexController");
 const indexRouter = Router();
 
 indexRouter.get("/", indexController.getAllGames);
-indexRouter.get("/new-game", indexController.newGameGet)
-indexRouter.post("/new-game", indexController.newGamePost)
-indexRouter.get('/update-game:gameId', indexController.updateGameGet)
-indexRouter.post('/update-game:gameId', indexController.updateGamePost)
+indexRouter.get("/new-game", indexController.newGameGet);
+indexRouter.post("/new-game", indexController.newGamePost);
+indexRouter.get("/update-game:gameId", indexController.updateGameGet);
+indexRouter.post("/update-game:gameId", indexController.updateGamePost);
+indexRouter.post("/delete-game:gameId", indexController.deleteGamePost);
 indexRouter.get("/:genre", indexController.getGenreGames);
 
 module.exports = indexRouter;

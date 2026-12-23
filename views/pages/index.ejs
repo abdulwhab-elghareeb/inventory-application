@@ -14,11 +14,15 @@
           <%= game.release_date %>
         </p>
         <div>
-          <a href="/update-game<%= game.id %>">Update Game</a>
+          <form action="/delete-game<%= game.id %>" method="POST">
+            <button>Delete</button>
+          </form>
+          <a href="/update-game<%= game.id %>">Update</a>
         </div>
       </li>
     <% } %>
   </ul>
   <% } %>
+  <a href="/new-game">Add Game</a>
 </main>
 <%- include('../partials/footer') %>

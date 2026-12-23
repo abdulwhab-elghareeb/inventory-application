@@ -26,19 +26,22 @@ async function getGenreGames(req, res) {
 async function newGameGet(req, res) {
   const genres = await db.getAllGenres();
   const developers = await db.getAllDevelopers();
+
   res.render("./pages/gameForm", {
     title: "New Game",
     genres,
     developers,
     action: "/new-game",
+    referer: req.headers.referer,
   });
 }
 
 async function newGamePost(req, res) {
-  const { gameName, releaseDate, developer, genre } = req.body;
+  const { gameName, releaseDate, developer, genre, referer } = req.body;
   await db.addGame(gameName, releaseDate, developer, genre);
 
-  res.redirect("/");
+  // Sending user back to the page they were previously in
+  res.redirect(referer);
 }
 
 async function updateGameGet(req, res) {
@@ -60,16 +63,29 @@ async function updateGameGet(req, res) {
     genres,
     developers,
     action: `/update-game${gameId}`,
+    referer: req.headers.referer,
   });
 }
 
 async function updateGamePost(req, res) {
   const { gameId } = req.params;
-  const { gameName, releaseDate, developer, genre } = req.body;
+  const { gameName, releaseDate, developer, genre, referer } = req.body;
 
   await db.updateGame(gameId, gameName, releaseDate, developer, genre);
-  
-  res.redirect("/");
+
+  // Sending user back to the page they were previously in
+  res.redirect(referer);
+}
+
+async function deleteGamePost(req, res) {
+  const { gameId } = req.params;
+
+  if (!parseInt(gameId)) {
+    throw new TypeError("Expected a valid id number after '/update'");
+  }
+
+  await db.deleteGame(parseInt(gameId));
+  res.redirect(req.headers.referer);
 }
 
 module.exports = {
@@ -79,4 +95,5 @@ module.exports = {
   newGamePost,
   updateGameGet,
   updateGamePost,
+  deleteGamePost,
 };
