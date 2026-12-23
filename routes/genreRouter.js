@@ -8,6 +8,5 @@ genreRouter.get("/update/:genreId", genreController.updateGenreGet);
 genreRouter.post("/update/:genreId", genreController.updateGenrePost);
 genreRouter.post("/delete/:genreId", genreController.deleteGenrePost);
 genreRouter.get("/", genreController.getAllGenres);
-// genreRouter.get("/:genreId", genreController.getGenre);
 
 module.exports = genreRouter;

@@ -43,8 +43,8 @@
         <input 
         type="checkbox" 
         name="genres" 
-        id="<%= genre.genre_name %>"
-        value="<%= genre.genre_name %>" 
+        id="<%= genre.id %>"
+        value="<%= genre.id %>" 
         <%= locals.game && game.genres.includes(genre.genre_name) ? "checked" : null %>
         />
         <label for="<%= genre.genre_name %>" ><%= genre.genre_name %></label>

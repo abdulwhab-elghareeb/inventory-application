@@ -42,6 +42,7 @@ const createGenrePost = [
         action: "/genre/new",
         games,
         referer: req.body.referer,
+        errors: errors.array(),
       });
     }
     await db.addGenre(genreName, games);
@@ -51,6 +52,7 @@ const createGenrePost = [
 
 async function updateGenreGet(req, res) {
   const { genreId } = req.params;
+  console.log(genreId);
   handleInvalidId(genreId, "/update/");
   const genre = await db.getGenre(genreId);
   if (!genre) throw new CustomNotFoundError("Genre Not Found");
@@ -71,11 +73,12 @@ async function updateGenreGet(req, res) {
 const updateGenrePost = [
   validateGenreFields,
   async (req, res) => {
+    const { genreId } = req.params;
     const { genreName, games, referer } = req.body;
 
     const errors = validationResult(req);
+
     if (!errors.isEmpty()) {
-      const { genreId } = req.params;
       const genre = await db.getGenre(genreId);
       const genreGames = await db.getGenreGames(genreId);
       const games = await db.getAllGames();
@@ -91,7 +94,7 @@ const updateGenrePost = [
       });
     }
 
-    await db.addGenre(genreName, games);
+    await db.updateGenre(genreId, genreName, games);
     res.redirect(referer);
   },
 ];
