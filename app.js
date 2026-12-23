@@ -12,11 +12,19 @@ app.set("view engine", "ejs");
 
 app.use("/genre", genreRouter);
 app.use("/", indexRouter);
-
 // Serving images
 app.get("/public/data/uploads/:fileName", (req, res) => {
   const { fileName } = req.params;
   res.sendFile(path.join(__dirname, `/public/data/uploads/${fileName}`));
+});
+app.get("/{*splat}", (req, res) => {
+  throw new CustomNotFoundError("This Route Doesn't exist")
+});
+app.use((err, req, res, next) => {
+  console.error(err);
+  res
+    .status(err.statusCode || 500)
+    .render("./pages/error", { title: err.name, errorMessage: err.message });
 });
 
 app.listen(PORT, (err) => {

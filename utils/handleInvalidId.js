@@ -1,5 +1,7 @@
+const CustomBadRequestError = require("../errors/CustomBadRequestError");
+
 module.exports = (id, path) => {
   if (!parseInt(id)) {
-    throw new TypeError(`Expected a valid id number after ${path}`);
+    throw new CustomBadRequestError(`Expected a valid id number after ${path}`);
   }
 };
