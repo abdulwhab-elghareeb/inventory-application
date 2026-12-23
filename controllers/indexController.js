@@ -15,12 +15,12 @@ async function getAllGames(req, res) {
 
 async function getGenreGames(req, res) {
   const { genreId } = req.params;
-  handleInvalidId(genreId, "/");
+  handleInvalidId(gameId, "/");
   const games = await db.getGenreGames(genreId);
+  if (!game) throw new CustomNotFoundError("Game Not Found");
 
   const genres = await db.getAllGenres();
-  const genreName = (await db.getGenre(genreId))?.genre_name;
-  if (!genreName) throw new CustomNotFoundError("Genre Not Found");
+  const genreName = (await db.getGenre(genreId)).genre_name;
 
   res.render("./pages/index", {
     title: `${genreName} Games`,
@@ -44,7 +44,7 @@ async function createGameGet(req, res) {
 
 async function createGamePost(req, res) {
   const { gameName, releaseDate, developers, genres, referer } = req.body;
-  await db.addGame(gameName, releaseDate, developers, genres, req.file.filename);
+  await db.addGame(gameName, releaseDate, developers, genres);
 
   // Sending user back to the page they were previously in
   res.redirect(referer);
@@ -83,7 +83,7 @@ async function deleteGamePost(req, res) {
   const { gameId } = req.params;
 
   await db.deleteGame(parseInt(gameId));
-
+  
   res.redirect(req.headers.referer);
 }
 

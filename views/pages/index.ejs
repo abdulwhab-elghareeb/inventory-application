@@ -13,9 +13,6 @@
         <p>
           <%= game.release_date %>
         </p>
-        <img 
-        src="<%= game.image_src ? `../../public/data/uploads/${game.image_src}` : null %>" 
-        alt="<%= game.game_name %> Game Cover">
         <div>
           <form action="/delete-game<%= game.id %>" method="POST">
             <button>Delete</button>
