@@ -51,10 +51,10 @@ async function getGame(gameId) {
         ARRAY_AGG(DISTINCT developer_name) AS developers 
     FROM game
 
-    JOIN genre_games gn_g ON game.id = gn_g.game_id
-    JOIN developer_games dev_g ON game.id = dev_g.game_id
-    JOIN genre ON genre.id = gn_g.genre_id
-    JOIN developer ON developer.id = dev_g.developer_id
+    LEFT JOIN genre_games gn_g ON game.id = gn_g.game_id
+    LEFT JOIN developer_games dev_g ON game.id = dev_g.game_id
+    LEFT JOIN genre ON genre.id = gn_g.genre_id
+    LEFT JOIN developer ON developer.id = dev_g.developer_id
 
     WHERE game.id = ($1)
     GROUP BY game_name, release_date;
@@ -103,6 +103,10 @@ async function updateGame(id, name, releaseDate, developers, genres) {
     [name, releaseDate, id],
   );
 
+  // Reset game genres and developers
+  await pool.query("DELETE FROM genre_games WHERE game_id = ($1)", [id]);
+  await pool.query("DELETE FROM developer_games WHERE game_id = ($1)", [id]);
+
   await addGenresToGame(genres, id);
   await addDevelopersToGame(developers, id);
 }
@@ -129,7 +133,7 @@ async function addGenresToGame(genres, gameId = null, gameName = null) {
     `;
 
   genres.forEach(async (genre) => {
-    pool.query(SQL, [genre, gameId || gameName]);
+    await pool.query(SQL, [genre, gameId || gameName]);
   });
 }
 
@@ -155,7 +159,7 @@ async function addDevelopersToGame(developers, gameId = null, gameName = null) {
     `;
 
   developers.forEach(async (developer) => {
-    pool.query(SQL, [developer, gameId || gameName]);
+    await pool.query(SQL, [developer, gameId || gameName]);
   });
 }
 
@@ -163,30 +167,23 @@ async function addGenre(name, gameIds) {
   gameIds = [].concat(gameIds);
 
   await pool.query(`INSERT INTO genre (genre_name) VALUES ($1);`, [name]);
-  gameIds.forEach((id) => {
-    addGenresToGame(name, id);
+
+  gameIds.forEach(async (id) => {
+    await addGenresToGame(name, id);
   });
 }
 
 async function deleteGame(id) {
-  const client = await pool.connect();
-
   // Split them into multiple statements; because parameter values are not carried between each
-  await client.query("DELETE FROM developer_games WHERE game_id = ($1)", [id]);
-  await client.query("DELETE FROM genre_games WHERE game_id = ($1)", [id]);
-  await client.query("DELETE FROM game WHERE id = ($1)", [id]);
-
-  client.release();
+  await pool.query("DELETE FROM developer_games WHERE game_id = ($1)", [id]);
+  await pool.query("DELETE FROM genre_games WHERE game_id = ($1)", [id]);
+  await pool.query("DELETE FROM game WHERE id = ($1)", [id]);
 }
 
 async function deleteGenre(id) {
-  const client = await pool.connect();
-
   // Split them into multiple statements; because parameter values are not carried between each
-  await client.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
-  await client.query("DELETE FROM genre WHERE id = ($1)", [id]);
-
-  client.release();
+  await pool.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
+  await pool.query("DELETE FROM genre WHERE id = ($1)", [id]);
 }
 
 module.exports = {

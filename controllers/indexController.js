@@ -15,9 +15,9 @@ async function getAllGames(req, res) {
 
 async function getGenreGames(req, res) {
   const { genreId } = req.params;
-  handleInvalidId(gameId, "/");
+  handleInvalidId(genreId, "/");
   const games = await db.getGenreGames(genreId);
-  if (!game) throw new CustomNotFoundError("Game Not Found");
+  if (!games) throw new CustomNotFoundError("Game Not Found");
 
   const genres = await db.getAllGenres();
   const genreName = (await db.getGenre(genreId)).genre_name;
@@ -71,9 +71,9 @@ async function updateGameGet(req, res) {
 
 async function updateGamePost(req, res) {
   const { gameId } = req.params;
-  const { gameName, releaseDate, developer, genre, referer } = req.body;
+  const { gameName, releaseDate, developers, genres, referer } = req.body;
 
-  await db.updateGame(gameId, gameName, releaseDate, developer, genre);
+  await db.updateGame(gameId, gameName, releaseDate, developers, genres);
 
   // Sending user back to the page they were previously in
   res.redirect(referer);
