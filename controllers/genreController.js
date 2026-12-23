@@ -17,4 +17,10 @@ async function createGenreGet(req, res) {
   });
 }
 
-module.exports = { getAllGenres, createGenreGet };
+async function createGenrePost(req, res) {
+  const { genreName, games, referer } = req.body;
+  await db.addGenre(genreName, games);
+  res.redirect(referer);
+}
+
+module.exports = { getAllGenres, createGenreGet, createGenrePost };

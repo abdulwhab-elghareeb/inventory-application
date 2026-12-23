@@ -24,7 +24,7 @@
       <div>
         <input 
         type="checkbox" 
-        name="developer" 
+        name="developers" 
         id="<%= dev.developer_name %>" 
         value="<%= dev.developer_name %>" 
         <%= locals.game && game.developers.includes(dev.developer_name) ? "checked" : null %>
@@ -40,7 +40,7 @@
       <div>
         <input 
         type="checkbox" 
-        name="genre" 
+        name="genres" 
         id="<%= genre.genre_name %>"
         value="<%= genre.genre_name %>" 
         <%= locals.game && game.genres.includes(genre.genre_name) ? "checked" : null %>

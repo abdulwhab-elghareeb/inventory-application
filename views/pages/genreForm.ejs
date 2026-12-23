@@ -13,9 +13,9 @@
       <div>
         <input 
         type="checkbox" 
-        name="game" 
+        name="games" 
         id="<%= game.id %>"
-        value="<%= game.game_name %>" 
+        value="<%= game.id %>" 
         <%= locals.genre && genre.games.includes(game.game_name) ? "checked" : null %>
         />
         <label for="<%= game.id %>" ><%= game.game_name %></label>

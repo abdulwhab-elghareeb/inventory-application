@@ -37,8 +37,8 @@ async function createGameGet(req, res) {
 }
 
 async function createGamePost(req, res) {
-  const { gameName, releaseDate, developer, genre, referer } = req.body;
-  await db.addGame(gameName, releaseDate, developer, genre);
+  const { gameName, releaseDate, developers, genres, referer } = req.body;
+  await db.addGame(gameName, releaseDate, developers, genres);
 
   // Sending user back to the page they were previously in
   res.redirect(referer);
