@@ -1,6 +1,16 @@
+const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
+
+const validateGenreFields = [
+  body("genreName")
+    .trim()
+    .notEmpty()
+    .withMessage("Genre name can not be empty")
+    .isLength({ min: 2, max: 100 })
+    .withMessage("Length must be between 2 and 100 characters"),
+];
 
 async function getAllGenres(req, res) {
   const genres = await db.getAllGenres();
@@ -18,11 +28,26 @@ async function createGenreGet(req, res) {
   });
 }
 
-async function createGenrePost(req, res) {
-  const { genreName, games, referer } = req.body;
-  await db.addGenre(genreName, games);
-  res.redirect(referer);
-}
+const createGenrePost = [
+  validateGenreFields,
+  async (req, res) => {
+    const { genreName, games, referer } = req.body;
+
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const games = await db.getAllGames();
+
+      return res.status(400).render("./pages/genreForm", {
+        title: "Add Genre",
+        action: "/genre/new",
+        games,
+        referer: req.body.referer,
+      });
+    }
+    await db.addGenre(genreName, games);
+    res.redirect(referer);
+  },
+];
 
 async function updateGenreGet(req, res) {
   const { genreId } = req.params;
@@ -43,11 +68,33 @@ async function updateGenreGet(req, res) {
   });
 }
 
-async function updateGenrePost(req, res) {
-  const { genreName, games, referer } = req.body;
-  await db.addGenre(genreName, games);
-  res.redirect(referer);
-}
+const updateGenrePost = [
+  validateGenreFields,
+  async (req, res) => {
+    const { genreName, games, referer } = req.body;
+
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const { genreId } = req.params;
+      const genre = await db.getGenre(genreId);
+      const genreGames = await db.getGenreGames(genreId);
+      const games = await db.getAllGames();
+
+      return res.status(400).render("./pages/genreForm", {
+        title: "Update Genre",
+        action: `/genre/update/${genreId}`,
+        genre,
+        genreGames,
+        games,
+        referer: req.body.referer,
+        errors: errors.array(),
+      });
+    }
+
+    await db.addGenre(genreName, games);
+    res.redirect(referer);
+  },
+];
 
 async function deleteGenrePost(req, res) {
   const { genreId } = req.params;

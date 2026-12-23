@@ -5,6 +5,7 @@
     <div>
       <label for="genreName">Genre Name</label>
       <input type="text" name="genreName" id="genreName" required value="<%= locals.genre && genre.genre_name %>"/>
+      <%- include('../partials/formError.ejs', { field: "genreName" }) %>
     </div>
 
     <fieldset>

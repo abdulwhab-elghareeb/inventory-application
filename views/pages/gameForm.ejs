@@ -5,15 +5,7 @@
     <div>
       <label for="gameTitle">Game Name</label>
       <input type="text" name="gameTitle" id="gameTitle" required value="<%= locals.game && game.game_title %>"/>
-      <% if(locals.errors) { %>
-        <ul>
-          <% for(const err of errors) { %>
-            <% if(err.path === 'gameTitle') { %>
-              <li class="error"><%= err.msg %></li>
-            <% } %>
-          <% } %>
-        </ul>
-      <% } %>
+      <%- include('../partials/formError.ejs', { field: "gameTitle" }) %>
     </div>
 
     <div>
@@ -25,15 +17,7 @@
       value="<%= locals.game && game.release_date.replaceAll("/", "-") %>"
       required 
       />
-      <% if(locals.errors) { %>
-        <ul>
-          <% for(const err of errors) { %>
-            <% if(err.path === 'releaseDate') { %>
-              <li class="error"><%= err.msg %></li>
-            <% } %>
-          <% } %>
-        </ul>
-      <% } %>
+      <%- include('../partials/formError.ejs', { field: "releaseDate" }) %>
     </div>
 
     <fieldset>
