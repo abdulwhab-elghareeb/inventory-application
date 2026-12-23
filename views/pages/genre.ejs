@@ -1,5 +1,8 @@
 <%- include('../partials/header') %>
 <main>
+  <% if(!genres.length) { %>
+  <p>No genres found...</p>
+  <% } else { %>
   <ul>
   <% for(const genre of genres) { %>
     <li>
@@ -14,6 +17,7 @@
     </li>
     <% } %>
   </ul>
+  <% } %>
   <a href="/genre/new">Add Genre</a>
 </main>
 <%- include('../partials/footer') %>

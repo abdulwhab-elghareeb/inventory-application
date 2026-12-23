@@ -179,6 +179,16 @@ async function deleteGame(id) {
   client.release();
 }
 
+async function deleteGenre(id) {
+  const client = await pool.connect();
+
+  // Split them into multiple statements; because parameter values are not carried between each
+  await client.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
+  await client.query("DELETE FROM genre WHERE id = ($1)", [id]);
+
+  client.release();
+}
+
 module.exports = {
   getAllGames,
   getAllGenres,
@@ -190,4 +200,5 @@ module.exports = {
   addGenre,
   updateGame,
   deleteGame,
+  deleteGenre,
 };

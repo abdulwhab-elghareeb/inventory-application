@@ -26,10 +26,10 @@ async function createGenrePost(req, res) {
 
 async function updateGenreGet(req, res) {
   const { genreId } = req.params;
-
   handleInvalidId(genreId, "/update/");
-
   const genre = await db.getGenre(genreId);
+  if (!genre) throw new CustomNotFoundError("Genre Not Found");
+
   const genreGames = await db.getGenreGames(genreId);
   const games = await db.getAllGames();
 
@@ -49,10 +49,20 @@ async function updateGenrePost(req, res) {
   res.redirect(referer);
 }
 
+async function deleteGenrePost(req, res) {
+  const { genreId } = req.params;
+
+  handleInvalidId(genreId, "/delete");
+
+  await db.deleteGenre(parseInt(genreId));
+  res.redirect(req.headers.referer);
+}
+
 module.exports = {
   getAllGenres,
   createGenreGet,
   createGenrePost,
   updateGenreGet,
   updateGenrePost,
+  deleteGenrePost,
 };

@@ -14,11 +14,16 @@ async function getAllGames(req, res) {
 }
 
 async function getGenreGames(req, res) {
-  const { genre } = req.params;
-  const games = await db.getGenreGames(genre);
+  const { genreId } = req.params;
+  handleInvalidId(gameId, "/");
+  const games = await db.getGenreGames(genreId);
+  if (!game) throw new CustomNotFoundError("Game Not Found");
+
   const genres = await db.getAllGenres();
+  const genreName = (await db.getGenre(genreId)).genre_name;
+
   res.render("./pages/index", {
-    title: `${genre} Games`,
+    title: `${genreName} Games`,
     games,
     genres,
   });
@@ -47,14 +52,12 @@ async function createGamePost(req, res) {
 
 async function updateGameGet(req, res) {
   const { gameId } = req.params;
-
   handleInvalidId(gameId, "/update");
-
   const game = await db.getGame(parseInt(gameId));
+  if (!game) throw new CustomNotFoundError("Game Not Found");
+
   const genres = await db.getAllGenres();
   const developers = await db.getAllDevelopers();
-
-  if (!game) throw new CustomNotFoundError("Game Not Found");
 
   res.render("./pages/gameForm", {
     title: "Update Game",
@@ -79,9 +82,8 @@ async function updateGamePost(req, res) {
 async function deleteGamePost(req, res) {
   const { gameId } = req.params;
 
-  handleInvalidId(gameId, "/delete");
-
   await db.deleteGame(parseInt(gameId));
+  
   res.redirect(req.headers.referer);
 }
 
