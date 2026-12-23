@@ -4,7 +4,7 @@ async function getAllGames() {
   const { rows } = await pool.query(`
   SELECT
     id,
-    game_name,
+    game_title,
     TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date
   FROM
     game
@@ -28,7 +28,7 @@ async function getGenreGames(genreId) {
     `
   SELECT DISTINCT
     game.id,
-    game_name,
+    game_title,
     TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date
   FROM
     genre_games
@@ -45,7 +45,7 @@ async function getGame(gameId) {
   const { rows } = await pool.query(
     `
     SELECT
-        game_name, 
+        game_title, 
         TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
         ARRAY_AGG(DISTINCT genre_name) AS genres,
         ARRAY_AGG(DISTINCT developer_name) AS developers 
@@ -57,7 +57,7 @@ async function getGame(gameId) {
     LEFT JOIN developer ON developer.id = dev_g.developer_id
 
     WHERE game.id = ($1)
-    GROUP BY game_name, release_date;
+    GROUP BY game_title, release_date;
     `,
     [gameId],
   );
@@ -81,7 +81,7 @@ async function addGame(name, releaseDate, developers, genres) {
   await pool.query(
     `
     INSERT INTO
-    game (game_name, release_date)
+    game (game_title, release_date)
     VALUES
     (($1), DATE ($2));
     `,
@@ -96,7 +96,7 @@ async function updateGame(id, name, releaseDate, developers, genres) {
   await pool.query(
     `
     UPDATE game 
-    SET game_name = ($1),
+    SET game_title = ($1),
         release_date = ($2)
     WHERE id = ($3);
 `,
@@ -111,7 +111,7 @@ async function updateGame(id, name, releaseDate, developers, genres) {
   await addDevelopersToGame(developers, id);
 }
 
-async function addGenresToGame(genres, gameId = null, gameName = null) {
+async function addGenresToGame(genres, gameId = null, gameTitle = null) {
   // So the function doesn't throw an error in case one of them were not an array
   genres = [].concat(genres);
 
@@ -129,15 +129,19 @@ async function addGenresToGame(genres, gameId = null, gameName = null) {
       genre_games (genre_id, game_id) 
       SELECT 
       (SELECT id FROM genre WHERE genre_name = ($1)),
-      g.id FROM (SELECT id FROM game WHERE game_name = ($2)) g;
+      g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
     `;
 
   genres.forEach(async (genre) => {
-    await pool.query(SQL, [genre, gameId || gameName]);
+    await pool.query(SQL, [genre, gameId || gameTitle]);
   });
 }
 
-async function addDevelopersToGame(developers, gameId = null, gameName = null) {
+async function addDevelopersToGame(
+  developers,
+  gameId = null,
+  gameTitle = null,
+) {
   // So the function doesn't throw an error in case one of them were not an array
   developers = [].concat(developers);
 
@@ -155,11 +159,11 @@ async function addDevelopersToGame(developers, gameId = null, gameName = null) {
       developer_games (developer_id, game_id) 
       SELECT 
       (SELECT id FROM developer WHERE developer_name = ($1)),
-      g.id FROM (SELECT id FROM game WHERE game_name = ($2)) g;
+      g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
     `;
 
   developers.forEach(async (developer) => {
-    await pool.query(SQL, [developer, gameId || gameName]);
+    await pool.query(SQL, [developer, gameId || gameTitle]);
   });
 }
 

@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS developer (
 
 CREATE TABLE IF NOT EXISTS game (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  game_name VARCHAR(200),
+  game_title VARCHAR(100),
   release_date DATE
 );
 
@@ -45,7 +45,7 @@ VALUES
   ('Kenny Sun and Friends');
 
 INSERT INTO
-  game (game_name, release_date)
+  game (game_title, release_date)
 VALUES
   ('Cuphead', DATE '2017/9/29'),
   ('Hollow Knight: Silksong', DATE '2025/9/4'),

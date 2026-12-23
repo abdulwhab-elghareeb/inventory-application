@@ -16,9 +16,9 @@
         name="games" 
         id="<%= game.id %>"
         value="<%= game.id %>" 
-        <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_name === game.game_name) ? "checked" : null %>
+        <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_title === game.game_title) ? "checked" : null %>
         />
-        <label for="<%= game.id %>" ><%= game.game_name %></label>
+        <label for="<%= game.id %>" ><%= game.game_title %></label>
       </div>
       <% } %>
     </fieldset>
