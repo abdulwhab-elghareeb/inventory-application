@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS developer (
 CREATE TABLE IF NOT EXISTS game (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
   game_name VARCHAR(200),
-  release_date DATE
+  release_date DATE,
+  image_src VARCHAR(300)
 );
 
 CREATE TABLE IF NOT EXISTS genre_games (

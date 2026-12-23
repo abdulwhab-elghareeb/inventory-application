@@ -5,7 +5,8 @@ async function getAllGames() {
   SELECT
     id,
     game_name,
-    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date
+    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
+    image_src
   FROM
     game
   ORDER BY id;
@@ -29,7 +30,8 @@ async function getGenreGames(genreId) {
   SELECT DISTINCT
     game.id,
     game_name,
-    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date
+    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
+    image_src
   FROM
     genre_games
     JOIN game ON game.id = game_id
@@ -48,7 +50,8 @@ async function getGame(gameId) {
         game_name, 
         TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
         ARRAY_AGG(DISTINCT genre_name) AS genres,
-        ARRAY_AGG(DISTINCT developer_name) AS developers 
+        ARRAY_AGG(DISTINCT developer_name) AS developers,
+        image_src
     FROM game
 
     JOIN genre_games gn_g ON game.id = gn_g.game_id
@@ -73,7 +76,7 @@ async function getGenre(genreId) {
   return rows[0];
 }
 
-async function addGame(name, releaseDate, developers, genres) {
+async function addGame(name, releaseDate, developers, genres, imgPath) {
   // So the function doesn't throw an error in case one of them were not an array
   developers = [].concat(developers);
   genres = [].concat(genres);
@@ -81,11 +84,11 @@ async function addGame(name, releaseDate, developers, genres) {
   await pool.query(
     `
     INSERT INTO
-    game (game_name, release_date)
+    game (game_name, release_date, image_src)
     VALUES
-    (($1), DATE ($2));
+    (($1), DATE ($2), ($3));
     `,
-    [name, releaseDate],
+    [name, releaseDate, imgPath],
   );
 
   await addGenresToGame(genres, null, name);
