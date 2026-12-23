@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<main>
+  <h1>Add Genre</h1>
+  <form action=<%= action %> method="post">
+    <div>
+      <label for="genreName">Genre Name</label>
+      <input type="text" name="genreName" id="genreName" required value="<%= locals.genre && genre.genre_name %>"/>
+    </div>
+
+    <fieldset>
+      <legend>Include Games</legend>
+      <% for (const game of games) { %>
+      <div>
+        <input 
+        type="checkbox" 
+        name="game" 
+        id="<%= game.id %>"
+        value="<%= game.game_name %>" 
+        <%= locals.genre && genre.games.includes(game.game_name) ? "checked" : null %>
+        />
+        <label for="<%= game.id %>" ><%= game.game_name %></label>
+      </div>
+      <% } %>
+    </fieldset>
+    <input type="hidden" name="referer" value="<%= referer %>">
+    <button type="submit">submit</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

@@ -23,7 +23,7 @@ async function getGenreGames(req, res) {
   });
 }
 
-async function newGameGet(req, res) {
+async function createGameGet(req, res) {
   const genres = await db.getAllGenres();
   const developers = await db.getAllDevelopers();
 
@@ -36,7 +36,7 @@ async function newGameGet(req, res) {
   });
 }
 
-async function newGamePost(req, res) {
+async function createGamePost(req, res) {
   const { gameName, releaseDate, developer, genre, referer } = req.body;
   await db.addGame(gameName, releaseDate, developer, genre);
 
@@ -91,8 +91,8 @@ async function deleteGamePost(req, res) {
 module.exports = {
   getAllGames,
   getGenreGames,
-  newGameGet,
-  newGamePost,
+  createGameGet,
+  createGamePost,
   updateGameGet,
   updateGamePost,
   deleteGamePost,

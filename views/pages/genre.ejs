@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<main>
+  <ul>
+  <% for(const genre of genres) { %>
+    <li>
+      <p><%= genre.genre_name %></p>
+      <p>Game Count</p>
+      <div>
+        <form action="/genre/delete/<%= genre.id %>" method="POST">
+          <button>Delete</button>
+        </form>
+        <a href="/genre/update/<%= genre.id %>">Update</a>
+      </div>
+    </li>
+    <% } %>
+  </ul>
+  <a href="/genre/new">Add Genre</a>
+</main>
+<%- include('../partials/footer') %>
