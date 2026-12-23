@@ -7,7 +7,7 @@
   <% for(const genre of genres) { %>
     <li>
       <p><%= genre.genre_name %></p>
-      <p>Game Count</p>
+      <p>Game Count: <%= genre.game_count %></p>
       <div>
         <form action="/genre/delete/<%= genre.id %>" method="POST">
           <button>Delete</button>

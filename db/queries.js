@@ -14,7 +14,12 @@ async function getAllGames() {
 }
 
 async function getAllGenres() {
-  const { rows } = await pool.query(`SELECT * FROM genre`);
+  const { rows } = await pool.query(
+    `SELECT genre.id, genre_name, COUNT(*) AS game_count FROM genre_games
+     JOIN genre ON genre_id = genre.id
+     GROUP BY genre.id, genre_name;
+    `,
+  );
   return rows;
 }
 

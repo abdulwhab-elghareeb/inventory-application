@@ -15,8 +15,7 @@ app.use("/genre", genreRouter);
 app.use("/", indexRouter);
 
 app.get("/{*splat}", (req, res) => {
-  console.log(req.path)
-  throw new CustomNotFoundError("This Route Doesn't exist")
+  throw new CustomNotFoundError("This Route Doesn't exist");
 });
 
 app.use((err, req, res, next) => {
