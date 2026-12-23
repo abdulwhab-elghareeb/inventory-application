@@ -1,5 +1,6 @@
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
+const handleInvalidId = require("../utils/handleInvalidId");
 
 async function getAllGames(req, res) {
   const games = await db.getAllGames();
@@ -47,9 +48,7 @@ async function createGamePost(req, res) {
 async function updateGameGet(req, res) {
   const { gameId } = req.params;
 
-  if (!parseInt(gameId)) {
-    throw new TypeError("Expected a valid id number after '/update'");
-  }
+  handleInvalidId(gameId, "/update");
 
   const game = await db.getGame(parseInt(gameId));
   const genres = await db.getAllGenres();
@@ -80,9 +79,7 @@ async function updateGamePost(req, res) {
 async function deleteGamePost(req, res) {
   const { gameId } = req.params;
 
-  if (!parseInt(gameId)) {
-    throw new TypeError("Expected a valid id number after '/update'");
-  }
+  handleInvalidId(gameId, "/delete");
 
   await db.deleteGame(parseInt(gameId));
   res.redirect(req.headers.referer);

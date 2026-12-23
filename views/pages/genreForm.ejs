@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 <main>
-  <h1>Add Genre</h1>
+  <h1><%= title %></h1>
   <form action=<%= action %> method="post">
     <div>
       <label for="genreName">Genre Name</label>
@@ -16,7 +16,7 @@
         name="games" 
         id="<%= game.id %>"
         value="<%= game.id %>" 
-        <%= locals.genre && genre.games.includes(game.game_name) ? "checked" : null %>
+        <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_name === game.game_name) ? "checked" : null %>
         />
         <label for="<%= game.id %>" ><%= game.game_name %></label>
       </div>

@@ -14,7 +14,7 @@ async function getAllGames() {
 }
 
 async function getAllGenres() {
-  const { rows } = await pool.query(`SELECT genre_name FROM genre`);
+  const { rows } = await pool.query(`SELECT * FROM genre`);
   return rows;
 }
 
@@ -23,7 +23,7 @@ async function getAllDevelopers() {
   return rows;
 }
 
-async function getGenreGames(genre) {
+async function getGenreGames(genreId) {
   const { rows } = await pool.query(
     `
   SELECT DISTINCT
@@ -34,9 +34,9 @@ async function getGenreGames(genre) {
     genre_games
     JOIN game ON game.id = game_id
     JOIN genre ON genre.id = genre_id
-    WHERE genre_name = ($1);
+    WHERE genre.id = ($1);
   `,
-    [genre],
+    [genreId],
   );
   return rows;
 }
@@ -61,6 +61,14 @@ async function getGame(gameId) {
     `,
     [gameId],
   );
+
+  return rows[0];
+}
+
+async function getGenre(genreId) {
+  const { rows } = await pool.query(` SELECT * FROM genre WHERE id = ($1) `, [
+    genreId,
+  ]);
 
   return rows[0];
 }
@@ -177,6 +185,7 @@ module.exports = {
   getAllDevelopers,
   getGenreGames,
   getGame,
+  getGenre,
   addGame,
   addGenre,
   updateGame,
