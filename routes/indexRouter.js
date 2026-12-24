@@ -8,6 +8,7 @@ indexRouter.post("/new-game", indexController.createGamePost);
 indexRouter.get("/update-game:gameId", indexController.updateGameGet);
 indexRouter.post("/update-game:gameId", indexController.updateGamePost);
 indexRouter.post("/delete-game:gameId", indexController.deleteGamePost);
-indexRouter.get("/:genreId", indexController.getGenreGames);
+indexRouter.get("/genre:genreId", indexController.getGenreGames);
+indexRouter.get("/developer:developerId", indexController.getDeveloperGames);
 
 module.exports = indexRouter;

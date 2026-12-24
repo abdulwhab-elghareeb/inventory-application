@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<main>
+  <h1><%= title %></h1>
+  <form action=<%= action %> method="post">
+    <div>
+      <label for="developerName">Developer Name</label>
+      <input type="text" name="developerName" id="developerName" required value="<%= locals.developer && developer.developer_name %>"/>
+      <%- include('../partials/formError.ejs', { field: "developerName" }) %>
+    </div>
+
+    <fieldset>
+      <legend>Include Games</legend>
+      <% for (const game of games) { %>
+      <div>
+        <input 
+        type="checkbox" 
+        name="gameIds" 
+        id="<%= game.id %>"
+        value="<%= game.id %>" 
+        <%= locals.developerGames && developerGames.some(developerGame => developerGame.game_title === game.game_title) ? "checked" : null %>
+        />
+        <label for="<%= game.id %>" ><%= game.game_title %></label>
+      </div>
+      <% } %>
+    </fieldset>
+    <input type="hidden" name="referer" value="<%= referer %>">
+    <button type="submit">submit</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

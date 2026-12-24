@@ -31,7 +31,7 @@ async function createDeveloperGet(req, res) {
 const createDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
-    const { developerName, games, referer } = req.body;
+    const { developerName, gameIds, referer } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -45,14 +45,13 @@ const createDeveloperPost = [
         errors: errors.array(),
       });
     }
-    await db.addDeveloper(developerName, games);
+    await db.addDeveloper(developerName, gameIds);
     res.redirect(referer);
   },
 ];
 
 async function updateDeveloperGet(req, res) {
   const { developerId } = req.params;
-  console.log(developerId);
   handleInvalidId(developerId, "/update/");
   const developer = await db.getDeveloper(developerId);
   if (!developer) throw new CustomNotFoundError("Developer Not Found");
@@ -74,7 +73,7 @@ const updateDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
     const { developerId } = req.params;
-    const { developerName, games, referer } = req.body;
+    const { developerName, gameIds, referer } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -93,7 +92,7 @@ const updateDeveloperPost = [
       });
     }
 
-    await db.updateDeveloper(developerId, developerName, games);
+    await db.updateDeveloper(developerId, developerName, gameIds);
     res.redirect(referer);
   },
 ];

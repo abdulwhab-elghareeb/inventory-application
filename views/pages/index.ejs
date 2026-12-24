@@ -6,7 +6,6 @@
   <% } else {%>
   <ul>
     <% for(const game of games) { %>
-    <%=console.log(game)%>
       <li>
         <p>  
           <%= game.game_title %>
@@ -27,5 +26,6 @@
   <% } %>
   <a href="/new-game">Add Game</a>
   <a href="/genre">Genres</a>
+  <a href="/developer">Developers</a>
 </main>
 <%- include('../partials/footer') %>

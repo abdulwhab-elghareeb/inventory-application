@@ -25,7 +25,12 @@ async function getAllGenres() {
 }
 
 async function getAllDevelopers() {
-  const { rows } = await pool.query(`SELECT developer_name FROM developer`);
+  const { rows } = await pool.query(
+    `SELECT developer.id, developer_name, COUNT(game_id) AS game_count FROM developer_games
+     RIGHT JOIN developer ON developer_id = developer.id
+     GROUP BY developer.id, developer_name;
+    `,
+  );
   return rows;
 }
 
@@ -44,6 +49,25 @@ async function getGenreGames(genreId) {
     WHERE genre.id = ($1);
   `,
     [genreId],
+  );
+  return rows;
+}
+
+async function getDeveloperGames(developerId) {
+  const { rows } = await pool.query(
+    `
+  SELECT DISTINCT
+    game.id,
+    game_title,
+    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
+    cover_url
+  FROM
+    developer_games
+    JOIN game ON game.id = game_id
+    JOIN developer ON developer.id = developer_id
+    WHERE developer.id = ($1);
+  `,
+    [developerId],
   );
   return rows;
 }
@@ -91,7 +115,7 @@ async function getDeveloper(developerId) {
 }
 
 async function addGame(name, releaseDate, developers, genres, cover) {
-  // So the function doesn't throw an error in case one of them were not an array
+  // So the function doesn't throw an error in case it was not an array
   developers = [].concat(developers);
   genres = [].concat(genres);
 
@@ -110,7 +134,7 @@ async function addGame(name, releaseDate, developers, genres, cover) {
 }
 
 async function addGenresToGame(genreIds, gameId = null, gameTitle = null) {
-  // So the function doesn't throw an error in case one of them were not an array
+  // So the function doesn't throw an error in case it was not an array
   genreIds = [].concat(genreIds);
 
   const SQL = gameId
@@ -136,12 +160,12 @@ async function addGenresToGame(genreIds, gameId = null, gameTitle = null) {
 }
 
 async function addDevelopersToGame(
-  developers,
+  developerIds,
   gameId = null,
   gameTitle = null,
 ) {
-  // So the function doesn't throw an error in case one of them were not an array
-  developers = [].concat(developers);
+  // So the function doesn't throw an error in case it was not an array
+  developerIds = [].concat(developerIds);
 
   const SQL = gameId
     ? `
@@ -150,18 +174,18 @@ async function addDevelopersToGame(
       SELECT 
       id,
       ($2)
-      FROM developer WHERE developer_name = ($1);
+      FROM developer WHERE developer.id = ($1);
     `
     : `
-      INSERT INTO 
+    INSERT INTO 
       developer_games (developer_id, game_id) 
       SELECT 
-      (SELECT id FROM developer WHERE developer_name = ($1)),
+      (SELECT id FROM developer WHERE developer.id = ($1)),
       g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
-      `;
+    `;
 
-  developers.forEach(async (developer) => {
-    await pool.query(SQL, [developer, gameId || gameTitle]);
+  developerIds.forEach(async (developerId) => {
+    await pool.query(SQL, [developerId, gameId || gameTitle]);
   });
 }
 
@@ -181,12 +205,13 @@ async function addGenre(name, gameIds) {
 async function addDeveloper(name, gameIds) {
   gameIds = [].concat(gameIds);
 
-  await pool.query(`INSERT INTO developer (developer_name) VALUES ($1);`, [
-    name,
-  ]);
+  const { rows } = await pool.query(
+    `INSERT INTO developer (developer_name) VALUES ($1) RETURNING id;`,
+    [name],
+  );
 
   gameIds.forEach(async (gameId) => {
-    await addDevelopersToGame(name, gameId);
+    await addDevelopersToGame(rows[0].id, gameId);
   });
 }
 
@@ -221,9 +246,26 @@ async function updateGenre(id, name, gameIds) {
   // Reset genre games
   await pool.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
 
-  console.log(gameIds)
   gameIds.forEach(async (gameId) => {
     await addGenresToGame(id, gameId);
+  });
+}
+
+async function updateDeveloper(id, name, gameIds) {
+  gameIds = [].concat(gameIds);
+
+  await pool.query(
+    "UPDATE developer SET developer_name = ($1) WHERE id = ($2)",
+    [name, id],
+  );
+
+  // Reset developer games
+  await pool.query("DELETE FROM developer_games WHERE developer_id = ($1)", [
+    id,
+  ]);
+
+  gameIds.forEach(async (gameId) => {
+    await addDevelopersToGame(id, gameId);
   });
 }
 
@@ -242,7 +284,7 @@ async function deleteGenre(id) {
 
 async function deleteDeveloper(id) {
   // Split them into multiple statements; because parameter values are not carried between each
-  await pool.query("DELETE FROM developer_games WHERE genre_id = ($1)", [id]);
+  await pool.query("DELETE FROM developer_games WHERE developer_id = ($1)", [id]);
   await pool.query("DELETE FROM developer WHERE id = ($1)", [id]);
 }
 
@@ -260,6 +302,7 @@ module.exports = {
   getAllGenres,
   getAllDevelopers,
   getGenreGames,
+  getDeveloperGames,
   getGame,
   getGenre,
   getDeveloper,
@@ -268,6 +311,7 @@ module.exports = {
   addDeveloper,
   updateGame,
   updateGenre,
+  updateDeveloper,
   deleteGame,
   deleteGenre,
   deleteDeveloper,
