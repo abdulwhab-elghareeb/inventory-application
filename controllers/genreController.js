@@ -6,6 +6,7 @@ const handleInvalidId = require("../utils/handleInvalidId");
 const validateGenreFields = [
   body("genreName")
     .trim()
+    .customSanitizer((value) => value.replace(/\s+/g, " "))
     .notEmpty()
     .withMessage("Genre name can not be empty")
     .isLength({ min: 2, max: 100 })

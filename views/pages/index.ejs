@@ -3,7 +3,7 @@
   <li>
     <a href="/">All Games</a>
   </li>
-  <% if(locals.genres) { %>
+  <% if(locals.genres && genres.length) { %>
   <h3>Genres</h3>
   <ul>
     <% for(genre of genres) { %>
@@ -15,7 +15,7 @@
     <% } %>
   </ul>
   <% } %>
-  <% if(locals.developers) { %>
+  <% if(locals.developers && developers.length) { %>
     <h3>Developers</h3>
     <ul>
       <% for(developer of developers) { %>

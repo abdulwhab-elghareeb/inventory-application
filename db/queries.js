@@ -284,14 +284,34 @@ async function deleteGenre(id) {
 
 async function deleteDeveloper(id) {
   // Split them into multiple statements; because parameter values are not carried between each
-  await pool.query("DELETE FROM developer_games WHERE developer_id = ($1)", [id]);
+  await pool.query("DELETE FROM developer_games WHERE developer_id = ($1)", [
+    id,
+  ]);
   await pool.query("DELETE FROM developer WHERE id = ($1)", [id]);
+}
+
+async function doesGameExist(gameName) {
+  const { rows } = await pool.query(
+    `SELECT EXISTS(SELECT 1 FROM game WHERE UPPER(game_title) LIKE UPPER(($1)));`,
+    [gameName],
+  );
+
+  return rows[0].exists;
 }
 
 async function doesGenreExist(genreName) {
   const { rows } = await pool.query(
     `SELECT EXISTS(SELECT 1 FROM genre WHERE UPPER(genre_name) LIKE UPPER(($1)));`,
     [genreName],
+  );
+
+  return rows[0].exists;
+}
+
+async function doesDeveloperExist(developerName) {
+  const { rows } = await pool.query(
+    `SELECT EXISTS(SELECT 1 FROM developer WHERE UPPER(developer_name) LIKE UPPER(($1)));`,
+    [developerName],
   );
 
   return rows[0].exists;
@@ -315,5 +335,7 @@ module.exports = {
   deleteGame,
   deleteGenre,
   deleteDeveloper,
+  doesGameExist,
   doesGenreExist,
+  doesDeveloperExist,
 };

@@ -7,10 +7,17 @@ const fetchCoverFromIGDB = require("../utils/fetchCoverFromIGDB");
 const validateGameFields = [
   body("gameTitle")
     .trim()
+    .customSanitizer((value) => value.replace(/\s+/g, " "))
     .notEmpty()
     .withMessage("Game Title can not be empty")
     .isLength({ min: 2, max: 100 })
-    .withMessage("Length must be between 2 and 100 characters"),
+    .withMessage("Length must be between 2 and 100 characters")
+    .custom(async (value) => {
+      if (await db.doesGameExist(value)) {
+        throw new Error("Must be unique");
+      }
+    })
+    .withMessage("Game title must be unique"),
   body("releaseDate")
     .custom((value) => new Date() > new Date(value))
     .withMessage("Must be a valid date"),
@@ -33,7 +40,7 @@ async function createGameGet(req, res) {
     title: "New Game",
     genres,
     developers,
-    action: "/new-game",
+    action: "/game/new",
     referer: req.headers.referer,
   });
 }
@@ -52,7 +59,7 @@ const createGamePost = [
         title: "New Game",
         genres,
         developers,
-        action: "/game/new-game",
+        action: "/game/new",
         referer: req.body.referer,
         errors: errors.array(),
       });
@@ -93,6 +100,9 @@ const updateGamePost = [
     const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
+    // Ignore unique name error
+    errors.errors = errors.errors.filter((err) => !err.msg.includes("unique"));
+
     if (!errors.isEmpty()) {
       const { gameId } = req.params;
       const genres = await db.getAllGenres();
@@ -111,7 +121,7 @@ const updateGamePost = [
 
     // Don't fetch a new image if title didn't change
     const cover =
-      game.game_title === gameTitle
+      game.game_title.toUpperCase() === gameTitle.toUpperCase()
         ? game.cover_url
         : await fetchCoverFromIGDB(gameTitle);
 
