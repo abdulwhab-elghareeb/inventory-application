@@ -6,6 +6,7 @@
   <% } else {%>
   <ul>
     <% for(const game of games) { %>
+    <%=console.log(game)%>
       <li>
         <p>  
           <%= game.game_title %>
@@ -13,6 +14,7 @@
         <p>
           <%= game.release_date %>
         </p>
+        <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>" alt="">
         <div>
           <form action="/delete-game<%= game.id %>" method="POST">
             <button>Delete</button>

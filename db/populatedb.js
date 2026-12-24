@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS developer (
 CREATE TABLE IF NOT EXISTS game (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
   game_title VARCHAR(100),
-  release_date DATE
+  release_date DATE,
+  cover_url VARCHAR(300)
 );
 
 CREATE TABLE IF NOT EXISTS genre_games (
@@ -45,11 +46,11 @@ VALUES
   ('Kenny Sun and Friends');
 
 INSERT INTO
-  game (game_title, release_date)
+  game (game_title, release_date, cover_url)
 VALUES
-  ('Cuphead', DATE '2017/9/29'),
-  ('Hollow Knight: Silksong', DATE '2025/9/4'),
-  ('BALL x PIT', DATE '2025/10/15');
+  ('Cuphead', DATE '2017/9/29', 'https://images.igdb.com/igdb/image/upload/t_cover_big/co65ip.jpg'),
+  ('Hollow Knight: Silksong', DATE '2025/9/4', 'https://images.igdb.com/igdb/image/upload/t_cover_big/coaob9.jpg'),
+  ('BALL x PIT', DATE '2025/10/15', 'https://images.igdb.com/igdb/image/upload/t_cover_big/co9xid.jpg');
 
 INSERT INTO
   genre_games (genre_id, game_id)

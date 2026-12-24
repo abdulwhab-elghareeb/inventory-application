@@ -2,6 +2,7 @@ const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
+const fetchCoverFromIGDB = require("../utils/fetchCoverFromIGDB");
 
 const validateGameFields = [
   body("gameTitle")
@@ -75,7 +76,8 @@ const createGamePost = [
       });
     }
 
-    await db.addGame(gameTitle, releaseDate, developers, genreIds);
+    const cover = await fetchCoverFromIGDB(gameTitle);
+    await db.addGame(gameTitle, releaseDate, developers, genreIds, cover);
 
     // Sending user back to the page they were previously in
     res.redirect(referer);
@@ -106,11 +108,11 @@ const updateGamePost = [
   async (req, res) => {
     const { gameId } = req.params;
     const { gameTitle, releaseDate, developers, genreIds, referer } = req.body;
+    const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const { gameId } = req.params;
-      const game = await db.getGame(parseInt(gameId));
       const genres = await db.getAllGenres();
       const developers = await db.getAllDevelopers();
 
@@ -125,7 +127,20 @@ const updateGamePost = [
       });
     }
 
-    await db.updateGame(gameId, gameTitle, releaseDate, developers, genreIds);
+    // Don't fetch a new image if title didn't change
+    const cover =
+      game.game_title === gameTitle
+        ? game.cover_url
+        : await fetchCoverFromIGDB(gameTitle);
+
+    await db.updateGame(
+      gameId,
+      gameTitle,
+      releaseDate,
+      developers,
+      genreIds,
+      cover,
+    );
 
     // Sending user back to the page they were previously in
     res.redirect(referer);
