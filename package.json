@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
-  "devDependencies": {},
   "scripts": {
     "start": "node --watch --env-file-if-exists=.env app.js",
     "populateDB": "node db/populatedb.js"
@@ -22,6 +21,7 @@
   "homepage": "https://github.com/abdulwhab-elghareeb/inventory-application#readme",
   "dependencies": {
     "ejs": "^7.0.2",
+    "eslint": "^10.17.0",
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "pg": "^8.23.1"

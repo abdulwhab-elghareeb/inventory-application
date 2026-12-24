@@ -1,50 +1,55 @@
 <%- include('../partials/header') %>
-<search>
-  <li>
-    <a href="/">All Games</a>
-  </li>
-  <% if(locals.genres && genres.length) { %>
-  <h3>Genres</h3>
-  <ul>
-    <% for(genre of genres) { %>
-        <li>
-          <a href="/genre<%= genre.id %>">
+<div class="indexLayout">
+  <search>
+    <li>
+      <a href="/">All Games</a>
+    </li>
+    <% if(locals.genres && genres.length) { %>
+    <h3>Genres</h3>
+    <ul>
+      <% for(genre of genres) { %>
+      <li>
+        <a href="/genre<%= genre.id %>">
           <%= genre.genre_name %>
         </a>
       </li>
-    <% } %>
-  </ul>
-  <% } %>
-  <% if(locals.developers && developers.length) { %>
-    <h3>Developers</h3>
-    <ul>
-      <% for(developer of developers) { %>
-          <li>
-            <a href="/developer<%= developer.id %>">
-            <%= developer.developer_name %>
-          </a>
-        </li>
       <% } %>
     </ul>
     <% } %>
-</search>
-<main class="gamesView">
-  <% if (!games.length) { %>
-    <p>No games found</p>
-  <% } else {%>
-  <ul>
-    <% for(const game of games) { %>
+    <% if(locals.developers && developers.length) { %>
+    <h3>Developers</h3>
+    <ul>
+      <% for(developer of developers) { %>
       <li>
-        <p>  
-          <%= game.game_title %>
-        </p>
-        <p>
-          <%= game.release_date %>
-        </p>
-        <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>" alt="">
+        <a href="/developer<%= developer.id %>">
+          <%= developer.developer_name %>
+        </a>
       </li>
+      <% } %>
+    </ul>
     <% } %>
-  </ul>
-  <% } %>
-</main>
+  </search>
+  <main class="gameCards">
+    <% if (!games.length) { %>
+    <p>No games found</p>
+    <% } else {%>
+    <ul>
+      <% for(const game of games) { %>
+      <li>
+        <article>
+          <p>
+            <%= game.game_title %>
+          </p>
+          <p>
+            <%= game.release_date %>
+          </p>
+          <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
+              alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover">
+        </article>
+      </li>
+      <% } %>
+    </ul>
+    <% } %>
+  </main>
+</div>
 <%- include('../partials/footer') %>

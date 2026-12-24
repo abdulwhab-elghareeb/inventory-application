@@ -107,11 +107,15 @@ label {
   }
 }
 
+header,
+footer {
+  padding: 0.8rem 1rem;
+  font-size: 1.1rem;
+}
+
 header {
   position: sticky;
   top: 0;
-  padding: 0.8rem 1rem;
-  font-size: 1.1rem;
   border-bottom: 1px solid hsl(from var(--bg-primary) h s calc(l + 5));
   background-color: var(--bg-primary);
 
@@ -124,4 +128,10 @@ header {
       gap: 1.5rem;
     }
   }
+}
+
+footer {
+  display: grid;
+  justify-content: center;
+  border-top: 1px solid hsl(from var(--bg-primary) h s calc(l + 5));
 }
