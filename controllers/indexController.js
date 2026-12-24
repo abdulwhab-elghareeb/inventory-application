@@ -105,7 +105,7 @@ const updateGamePost = [
   validateGameFields,
   async (req, res) => {
     const { gameId } = req.params;
-    const { gameTitle, releaseDate, developers, genres, referer } = req.body;
+    const { gameTitle, releaseDate, developers, genreIds, referer } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -125,7 +125,7 @@ const updateGamePost = [
       });
     }
 
-    await db.updateGame(gameId, gameTitle, releaseDate, developers, genres);
+    await db.updateGame(gameId, gameTitle, releaseDate, developers, genreIds);
 
     // Sending user back to the page they were previously in
     res.redirect(referer);

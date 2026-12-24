@@ -106,9 +106,9 @@ async function addGame(name, releaseDate, developers, genres) {
   await addDevelopersToGame(developers, null, name);
 }
 
-async function addGenresToGame(genres, gameId = null, gameTitle = null) {
+async function addGenresToGame(genreIds, gameId = null, gameTitle = null) {
   // So the function doesn't throw an error in case one of them were not an array
-  genres = [].concat(genres);
+  genreIds = [].concat(genreIds);
 
   const SQL = gameId
     ? `
@@ -117,18 +117,18 @@ async function addGenresToGame(genres, gameId = null, gameTitle = null) {
       SELECT 
       id,
       ($2)
-      FROM genre WHERE genre_name = ($1);
+      FROM genre WHERE genre.id = ($1);
     `
     : `
     INSERT INTO 
       genre_games (genre_id, game_id) 
       SELECT 
-      (SELECT id FROM genre WHERE genre_name = ($1)),
+      (SELECT id FROM genre WHERE genre.id = ($1)),
       g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
     `;
 
-  genres.forEach(async (genre) => {
-    await pool.query(SQL, [genre, gameId || gameTitle]);
+  genreIds.forEach(async (genreId) => {
+    await pool.query(SQL, [genreId, gameId || gameTitle]);
   });
 }
 
