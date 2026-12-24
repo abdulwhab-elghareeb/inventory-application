@@ -1,33 +1,35 @@
 <%- include('../partials/header') %>
 <div class="indexLayout">
   <search>
-    <li>
-      <a href="/">All Games</a>
-    </li>
+    <a href="/">All Games</a>
     <% if(locals.genres && genres.length) { %>
-    <h3>Genres</h3>
-    <ul>
-      <% for(genre of genres) { %>
-      <li>
-        <a href="/genre<%= genre.id %>">
-          <%= genre.genre_name %>
-        </a>
-      </li>
-      <% } %>
-    </ul>
+    <div>
+      <h3>Genres</h3>
+      <ul>
+        <% for(genre of genres) { %>
+        <li>
+          <a href="/genre<%= genre.id %>">
+            <%= genre.genre_name %>
+          </a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
     <% } %>
     <% if(locals.developers && developers.length) { %>
-    <h3>Developers</h3>
-    <ul>
-      <% for(developer of developers) { %>
-      <li>
-        <a href="/developer<%= developer.id %>">
-          <%= developer.developer_name %>
-        </a>
-      </li>
+    <div>
+      <h3>Developers</h3>
+      <ul>
+        <% for(developer of developers) { %>
+        <li>
+          <a href="/developer<%= developer.id %>">
+            <%= developer.developer_name %>
+          </a>
+        </li>
+        <% } %>
+      </ul>
       <% } %>
-    </ul>
-    <% } %>
+    </div>
   </search>
   <main class="gameCards">
     <% if (!games.length) { %>
@@ -37,14 +39,14 @@
       <% for(const game of games) { %>
       <li>
         <article>
+          <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
+              alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover">
           <p>
             <%= game.game_title %>
           </p>
-          <p>
+          <time datetime="<%= game.release_date %>">
             <%= game.release_date %>
-          </p>
-          <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
-              alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover">
+            <time />
         </article>
       </li>
       <% } %>
