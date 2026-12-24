@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<main>
+  <% if (!games.length) { %>
+    <p>No games found</p>
+  <% } else {%>
+  <ul>
+    <% for(const game of games) { %>
+      <li>
+        <p>  
+          <%= game.game_title %>
+        </p>
+        <p>
+          <%= game.release_date %>
+        </p>
+        <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>" alt="">
+
+        <div>
+          <form action="/game/delete/<%= game.id %>" method="POST">
+            <button>Delete</button>
+          </form>
+          <a href="/game/update/<%= game.id %>">Update</a>
+        </div>
+      </li>
+    <% } %>
+  </ul>
+  <% } %>
+  <a href="/new-game">Add Game</a>
+</main>
+<%- include('../partials/footer') %>

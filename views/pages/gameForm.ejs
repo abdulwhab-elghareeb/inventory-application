@@ -27,11 +27,11 @@
         <input 
         type="checkbox" 
         name="developers" 
-        id="<%= dev.developer_name %>" 
-        value="<%= dev.developer_name %>" 
+        id="<%= dev.id %>" 
+        value="<%= dev.id %>" 
         <%= locals.game && game.developers.includes(dev.developer_name) ? "checked" : null %>
         />
-        <label for="<%= dev.developer_name %>"><%= dev.developer_name %></label>
+        <label for="<%= dev.id %>"><%= dev.developer_name %></label>
       </div>
       <% } %>
     </fieldset>

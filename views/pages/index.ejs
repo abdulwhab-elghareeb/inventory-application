@@ -1,5 +1,33 @@
 <%- include('../partials/header') %>
-<%- include('../partials/nav') %>
+<search>
+  <li>
+    <a href="/">All Games</a>
+  </li>
+  <% if(locals.genres) { %>
+  <h3>Genres</h3>
+  <ul>
+    <% for(genre of genres) { %>
+        <li>
+          <a href="/genre<%= genre.id %>">
+          <%= genre.genre_name %>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+  <% } %>
+  <% if(locals.developers) { %>
+    <h3>Developers</h3>
+    <ul>
+      <% for(developer of developers) { %>
+          <li>
+            <a href="/developer<%= developer.id %>">
+            <%= developer.developer_name %>
+          </a>
+        </li>
+      <% } %>
+    </ul>
+    <% } %>
+</search>
 <main>
   <% if (!games.length) { %>
     <p>No games found</p>
@@ -14,18 +42,9 @@
           <%= game.release_date %>
         </p>
         <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>" alt="">
-        <div>
-          <form action="/delete-game<%= game.id %>" method="POST">
-            <button>Delete</button>
-          </form>
-          <a href="/update-game<%= game.id %>">Update</a>
-        </div>
       </li>
     <% } %>
   </ul>
   <% } %>
-  <a href="/new-game">Add Game</a>
-  <a href="/genre">Genres</a>
-  <a href="/developer">Developers</a>
 </main>
 <%- include('../partials/footer') %>

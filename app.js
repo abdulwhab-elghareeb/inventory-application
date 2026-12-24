@@ -3,6 +3,7 @@ const express = require("express");
 const indexRouter = require("./routes/indexRouter");
 const genreRouter = require("./routes/genreRouter");
 const developerRouter = require("./routes/developerRouter");
+const gameRouter = require("./routes/gameRouter")
 const CustomNotFoundError = require("./errors/CustomNotFoundError");
 
 const app = express();
@@ -12,6 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 
+app.use("/game", gameRouter)
 app.use("/genre", genreRouter);
 app.use("/developer", developerRouter);
 app.use("/", indexRouter);
