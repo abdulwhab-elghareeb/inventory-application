@@ -36,6 +36,7 @@
     <% if (!games.length) { %>
     <p>No games found</p>
     <% } else {%>
+     <p class="gameCount">Count <%= games.length %></p>
     <ul>
       <% for(const game of games) { %>
       <li>

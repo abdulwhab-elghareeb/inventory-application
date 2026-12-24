@@ -240,6 +240,12 @@ search {
   font-size: 0.85rem;
 }
 
+.gameCount {
+  opacity: 0.9;
+  font-size: 0.8rem;
+  margin-block-end: 0.8rem;
+}
+
 input[type="number"] {
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button {
