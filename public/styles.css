@@ -1,3 +1,5 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
 /*
   Josh's Custom CSS Reset
   https://www.joshwcomeau.com/css/custom-css-reset/
@@ -62,6 +64,37 @@ h6 {
   text-wrap: balance;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+:root {
+  --bg-primary: hsl(0, 0%, 10%);
+  --text-primary: hsl(0, 0%, 90%);
+  --link-active: hsl(197, 100%, 29%);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-primary) var(--bg-primary);
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: "Montserrat";
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100svh;
+}
+
+a.active {
+  color: var(--link-active);
+}
+
 label {
   display: block;
   input[type="checkbox"] + & {
@@ -71,5 +104,24 @@ label {
   &:has(+ *:required)::after {
     content: "*";
     color: red;
+  }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  padding: 0.8rem 1rem;
+  font-size: 1.1rem;
+  border-bottom: 1px solid hsl(from var(--bg-primary) h s calc(l + 5));
+  background-color: var(--bg-primary);
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+
+    div {
+      display: flex;
+      gap: 1.5rem;
+    }
   }
 }
