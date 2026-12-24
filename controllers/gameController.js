@@ -48,7 +48,8 @@ async function createGameGet(req, res) {
 const createGamePost = [
   validateGameFields,
   async (req, res) => {
-    const { gameTitle, releaseDate, developers, genreIds, referer } = req.body;
+    const { gameTitle, releaseDate, developers, genreIds, price, referer } =
+      req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -66,7 +67,14 @@ const createGamePost = [
     }
 
     const cover = await fetchCoverFromIGDB(gameTitle);
-    await db.addGame(gameTitle, releaseDate, developers, genreIds, cover);
+    await db.addGame(
+      gameTitle,
+      releaseDate,
+      developers,
+      genreIds,
+      cover,
+      price,
+    );
 
     // Sending user back to the page they were previously in
     res.redirect(referer);
@@ -96,7 +104,8 @@ const updateGamePost = [
   validateGameFields,
   async (req, res) => {
     const { gameId } = req.params;
-    const { gameTitle, releaseDate, developers, genreIds, referer } = req.body;
+    const { gameTitle, releaseDate, developers, genreIds, price, referer } =
+      req.body;
     const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
@@ -132,6 +141,7 @@ const updateGamePost = [
       developers,
       genreIds,
       cover,
+      price,
     );
 
     // Sending user back to the page they were previously in

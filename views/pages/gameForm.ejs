@@ -3,20 +3,24 @@
   <h1><%= title %></h1>
   <form action=<%= locals.action %> method="post">
     <div>
-      <label for="gameTitle">Game Name</label>
-      <input type="text" name="gameTitle" id="gameTitle" required value="<%= locals.game && game.game_title %>"/>
+      <label for="gameTitle">Game Title</label>
+      <input type="text" name="gameTitle" id="gameTitle" required
+          value="<%= locals.game && game.game_title %>" />
+      <%- include('../partials/formError.ejs', { field: "gameTitle" }) %>
+    </div>
+
+    <div>
+      <label for="price">Game Price</label>
+      <input type="number" name="price" id="price" step=".01" min="0.99" max="700" required
+          value="<%= locals.game && game.price %>" />
       <%- include('../partials/formError.ejs', { field: "gameTitle" }) %>
     </div>
 
     <div>
       <label for="releaseDate">Release Date</label>
-      <input 
-      type="date" 
-      name="releaseDate" 
-      id="releaseDate" 
-      value="<%= locals.game && game.release_date.replaceAll("/", "-") %>"
-      required 
-      />
+      <input type="date" name="releaseDate" id="releaseDate"
+          value="<%= locals.game && game.release_date.replaceAll("/", "-") %>"
+          required />
       <%- include('../partials/formError.ejs', { field: "releaseDate" }) %>
     </div>
 
@@ -24,13 +28,9 @@
       <legend>Game Developers</legend>
       <% for (const dev of developers) { %>
       <div>
-        <input 
-        type="checkbox" 
-        name="developers" 
-        id="<%= dev.id %>" 
-        value="<%= dev.id %>" 
-        <%= locals.game && game.developers.includes(dev.developer_name) ? "checked" : null %>
-        />
+        <input type="checkbox" name="developers" id="<%= dev.id %>"
+            value="<%= dev.id %>"
+            <%= locals.game && game.developers.includes(dev.developer_name) ? "checked" : null %> />
         <label for="<%= dev.id %>"><%= dev.developer_name %></label>
       </div>
       <% } %>
@@ -40,14 +40,10 @@
       <legend>Game Genres</legend>
       <% for (const genre of genres) { %>
       <div>
-        <input 
-        type="checkbox" 
-        name="genreIds" 
-        id="<%= genre.id %>"
-        value="<%= genre.id %>" 
-        <%= locals.game && game.genres.includes(genre.genre_name) ? "checked" : null %>
-        />
-        <label for="<%= genre.genre_name %>" ><%= genre.genre_name %></label>
+        <input type="checkbox" name="genreIds" id="<%= genre.id %>"
+            value="<%= genre.id %>"
+            <%= locals.game && game.genres.includes(genre.genre_name) ? "checked" : null %> />
+        <label for="<%= genre.genre_name %>"><%= genre.genre_name %></label>
       </div>
       <% } %>
     </fieldset>

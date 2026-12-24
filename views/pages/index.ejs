@@ -1,5 +1,6 @@
 <%- include('../partials/header') %>
 <div class="indexLayout">
+  <h1 class="indexTitle"><%= title %></h1>
   <search>
     <a href="/">All Games</a>
     <% if(locals.genres && genres.length) { %>
@@ -41,9 +42,10 @@
         <article>
           <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
               alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover">
-          <p>
+          <h2>
             <%= game.game_title %>
-          </p>
+          </h2>
+          <p class="price"><%= game.price %></p>
           <time datetime="<%= game.release_date %>">
             <%= game.release_date %>
             <time />

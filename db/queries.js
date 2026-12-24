@@ -6,7 +6,8 @@ async function getAllGames() {
     id,
     game_title,
     TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
-    cover_url
+    cover_url,
+     price || '$' as price
   FROM
     game
   ORDER BY id;
@@ -41,7 +42,8 @@ async function getGenreGames(genreId) {
     game.id,
     game_title,
     TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
-    cover_url
+    cover_url,
+     price || '$' as price
   FROM
     genre_games
     JOIN game ON game.id = game_id
@@ -60,7 +62,8 @@ async function getDeveloperGames(developerId) {
     game.id,
     game_title,
     TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
-    cover_url
+    cover_url,
+     price || '$' as price
   FROM
     developer_games
     JOIN game ON game.id = game_id
@@ -80,7 +83,8 @@ async function getGame(gameId) {
         TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
         ARRAY_AGG(DISTINCT genre_name) AS genres,
         ARRAY_AGG(DISTINCT developer_name) AS developers,
-        cover_url
+        cover_url,
+         price || '$' as price
     FROM game
 
     LEFT JOIN genre_games gn_g ON game.id = gn_g.game_id
@@ -114,7 +118,7 @@ async function getDeveloper(developerId) {
   return rows[0];
 }
 
-async function addGame(name, releaseDate, developers, genres, cover) {
+async function addGame(name, releaseDate, developers, genres, cover, price) {
   // So the function doesn't throw an error in case it was not an array
   developers = [].concat(developers);
   genres = [].concat(genres);
@@ -122,11 +126,11 @@ async function addGame(name, releaseDate, developers, genres, cover) {
   await pool.query(
     `
     INSERT INTO
-    game (game_title, release_date, cover_url)
+    game (game_title, release_date, cover_url, price)
     VALUES
-    (($1), DATE ($2), ($3));
+    (($1), DATE ($2), ($3), ($4));
     `,
-    [name, releaseDate, cover],
+    [name, releaseDate, cover, price],
   );
 
   await addGenresToGame(genres, null, name);
@@ -215,16 +219,25 @@ async function addDeveloper(name, gameIds) {
   });
 }
 
-async function updateGame(id, name, releaseDate, developers, genres, cover) {
+async function updateGame(
+  id,
+  name,
+  releaseDate,
+  developers,
+  genres,
+  cover,
+  price,
+) {
   await pool.query(
     `
     UPDATE game 
     SET game_title = ($1),
         release_date = ($2),
-        cover_url = ($4)
+        cover_url = ($4),
+        price = ($5)
     WHERE id = ($3);
 `,
-    [name, releaseDate, id, cover],
+    [name, releaseDate, id, cover, price],
   );
 
   // Reset game genres and developers

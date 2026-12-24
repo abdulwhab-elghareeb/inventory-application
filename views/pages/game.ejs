@@ -6,14 +6,13 @@
   <ul>
     <% for(const game of games) { %>
       <li>
-        <p>  
+        <h2>
           <%= game.game_title %>
-        </p>
-        <p>
+        </h2>
+        <p class="price"><%= game.price %></p>
+        <time datetime="<%= game.release_date %>">
           <%= game.release_date %>
-        </p>
-        <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>" alt="">
-
+          <time />
         <div>
           <form action="/game/delete/<%= game.id %>" method="POST">
             <button>Delete</button>
