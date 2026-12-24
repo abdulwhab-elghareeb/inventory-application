@@ -165,10 +165,13 @@ async function addDevelopersToGame(
 async function addGenre(name, gameIds) {
   gameIds = [].concat(gameIds);
 
-  await pool.query(`INSERT INTO genre (genre_name) VALUES ($1);`, [name]);
+  const { rows } = await pool.query(
+    `INSERT INTO genre (genre_name) VALUES ($1) RETURNING id;`,
+    [name],
+  );
 
-  gameIds.forEach(async (id) => {
-    await addGenresToGame(name, id);
+  gameIds.forEach(async (gameId) => {
+    await addGenresToGame(rows[0].id, gameId);
   });
 }
 
@@ -179,8 +182,8 @@ async function addDeveloper(name, gameIds) {
     name,
   ]);
 
-  gameIds.forEach(async (id) => {
-    await addDevelopersToGame(name, id);
+  gameIds.forEach(async (gameId) => {
+    await addDevelopersToGame(name, gameId);
   });
 }
 
@@ -214,9 +217,9 @@ async function updateGenre(id, name, gameIds) {
   // Reset genre games
   await pool.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
 
-  console.log(gameIds);
+  console.log(gameIds)
   gameIds.forEach(async (gameId) => {
-    await addGenresToGame(name, gameId);
+    await addGenresToGame(id, gameId);
   });
 }
 
@@ -264,5 +267,5 @@ module.exports = {
   deleteGame,
   deleteGenre,
   deleteDeveloper,
-  doesGenreExist
+  doesGenreExist,
 };

@@ -37,7 +37,7 @@ async function createGenreGet(req, res) {
 const createGenrePost = [
   validateGenreFields,
   async (req, res) => {
-    const { genreName, games, referer } = req.body;
+    const { genreName, gameIds, referer } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -51,7 +51,7 @@ const createGenrePost = [
         errors: errors.array(),
       });
     }
-    await db.addGenre(genreName, games);
+    await db.addGenre(genreName, gameIds);
     res.redirect(referer);
   },
 ];
@@ -80,7 +80,7 @@ const updateGenrePost = [
   validateGenreFields,
   async (req, res) => {
     const { genreId } = req.params;
-    const { genreName, games, referer } = req.body;
+    const { genreName, gameIds, referer } = req.body;
 
     const errors = validationResult(req);
     // Ignore unique name error
@@ -102,7 +102,7 @@ const updateGenrePost = [
       });
     }
 
-    await db.updateGenre(genreId, genreName, games);
+    await db.updateGenre(genreId, genreName, gameIds);
     res.redirect(referer);
   },
 ];

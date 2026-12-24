@@ -58,7 +58,7 @@ async function createGameGet(req, res) {
 const createGamePost = [
   validateGameFields,
   async (req, res) => {
-    const { gameTitle, releaseDate, developers, genres, referer } = req.body;
+    const { gameTitle, releaseDate, developers, genreIds, referer } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -75,7 +75,7 @@ const createGamePost = [
       });
     }
 
-    await db.addGame(gameTitle, releaseDate, developers, genres);
+    await db.addGame(gameTitle, releaseDate, developers, genreIds);
 
     // Sending user back to the page they were previously in
     res.redirect(referer);

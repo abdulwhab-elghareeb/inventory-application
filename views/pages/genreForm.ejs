@@ -14,7 +14,7 @@
       <div>
         <input 
         type="checkbox" 
-        name="games" 
+        name="gameIds" 
         id="<%= game.id %>"
         value="<%= game.id %>" 
         <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_title === game.game_title) ? "checked" : null %>
