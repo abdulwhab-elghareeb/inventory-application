@@ -14,8 +14,9 @@
             </span><%= developer.developer_name %></h2>
           <div class="games">
             <p><span class="bold">Games: </span>
-              <%= developer.games.join(", ") %>
+              <%= developer.games.join(", ") || "N/A" %>
             </p>
+            <%= console.log(developer.games) %>
             <p><span class="bold">Total: </span> <%= developer.game_count %></p>
           </div>
           <%- include('../partials/control.ejs', {href: `/developer/update/${developer.id}`, action: `/developer/delete/${developer.id}`}) %>

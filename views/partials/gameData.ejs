@@ -31,7 +31,7 @@
 </div>
 <% if(locals.dashboard) { %>
 <div class="category">
-  <p><span class="bold">Genres:</span> <%= game.genres.join(", ")%></p>
-  <p><span class="bold">Developers:</span> <%= game.developers.join(", ")%></p>
+  <p><span class="bold">Genres:</span> <%= game.genres.join(", ") || "N/A" %></p>
+  <p><span class="bold">Developers:</span> <%= game.developers.join(", ") || "N/A" %></p>
 </div>
 <% } %>

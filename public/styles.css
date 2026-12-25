@@ -185,7 +185,7 @@ footer {
     "links items";
 }
 
-h1 {
+h1:not(.formPage *){
   grid-area: h1;
   max-height: max-content;
   padding-block: 1.2rem;
@@ -486,6 +486,8 @@ select {
       padding: 1rem;
       border: var(--border);
       border-radius: var(--border-color);
+      display: grid;
+      gap: 0.5rem;
     }
 
     .bold {
@@ -504,6 +506,39 @@ select {
 
     .icon {
       max-width: 2rem;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    font-size: 0.9rem;
+  }
+  .dashboardLayout,
+  .indexLayout {
+    display: block;
+  }
+
+  .dashboardLayout article {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .game {
+      flex-direction: column;
+      
+      img {
+        max-width: max-content;
+        max-height: max-content;
+        margin-inline: auto;
+      }
+      > div {
+        gap: 0.5rem;
+      }
+    }
+
+    .games {
+      align-self: flex-start;
     }
   }
 }

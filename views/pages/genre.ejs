@@ -12,7 +12,7 @@
         <article>
           <h2><span class="bold">Genre: </span><%= genre.genre_name %></h2>
           <div class="games">
-            <p><span class="bold">Games: </span> <%= genre.games.join(", ") %></p>
+            <p><span class="bold">Games: </span> <%= genre.games.join(", ") || "N/A"%></p>
             <p><span class="bold">Total: </span> <%= genre.game_count %></p>
           </div>
           <%- include('../partials/control.ejs', {href: `/genre/update/${genre.id}`, action: `/genre/delete/${genre.id}`}) %>
