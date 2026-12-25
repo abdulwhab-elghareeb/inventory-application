@@ -16,7 +16,7 @@ async function fetchCoverFromIGDB(name) {
     body: `fields cover.image_id; search "${name}"; limit 1; `,
   });
   game = await game.json();
-  if (!game.length) return null;
+  if (!game[0]?.cover?.image_id) return null;
 
   return `https://images.igdb.com/igdb/image/upload/t_cover_big/${game[0].cover.image_id}.jpg`;
 }
