@@ -79,13 +79,18 @@ const updateGenrePost = [
   async (req, res) => {
     const { genreId } = req.params;
     const { genreName, gameIds } = req.body;
+    const genre = await db.getGenre(genreId);
 
     const errors = validationResult(req);
-    // Ignore unique name error
-    errors.errors = errors.errors.filter((err) => !err.msg.includes("unique"));
 
+    // Ignore unique name error if names are the same
+    if (genreName.toUpperCase() === genre.genre_name.toUpperCase()) {
+      errors.errors = errors.errors.filter(
+        (err) => !err.msg.includes("unique"),
+      );
+    }
+    
     if (!errors.isEmpty()) {
-      const genre = await db.getGenre(genreId);
       const genreGames = await db.getGenreGames(genreId);
       const games = await db.getAllGames();
 

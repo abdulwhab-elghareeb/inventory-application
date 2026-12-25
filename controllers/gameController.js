@@ -41,15 +41,13 @@ async function createGameGet(req, res) {
     genres,
     developers,
     action: "/game/new",
-    referer: req.headers.referer,
   });
 }
 
 const createGamePost = [
   validateGameFields,
   async (req, res) => {
-    const { gameTitle, releaseDate, developerIds, genreIds, price, referer } =
-      req.body;
+    const { gameTitle, releaseDate, developerIds, genreIds, price } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -61,8 +59,8 @@ const createGamePost = [
         genres,
         developers,
         action: "/game/new",
-        referer: req.body.referer,
         errors: errors.array(),
+        form: req.body,
       });
     }
 
@@ -76,8 +74,7 @@ const createGamePost = [
       price,
     );
 
-    // Sending user back to the page they were previously in
-    res.redirect(referer);
+    res.redirect("/game");
   },
 ];
 
@@ -96,7 +93,6 @@ async function updateGameGet(req, res) {
     genres,
     developers,
     action: `/game/update/${gameId}`,
-    referer: req.headers.referer,
   });
 }
 
@@ -104,14 +100,18 @@ const updateGamePost = [
   validateGameFields,
   async (req, res) => {
     const { gameId } = req.params;
-    const { gameTitle, releaseDate, developerIds, genreIds, price, referer } =
-      req.body;
+    const { gameTitle, releaseDate, developerIds, genreIds, price } = req.body;
 
     const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
-    // Ignore unique name error
-    errors.errors = errors.errors.filter((err) => !err.msg.includes("unique"));
+
+    // Ignore unique name error if names are the same
+    if (gameTitle.toUpperCase() === game.game_title.toUpperCase()) {
+      errors.errors = errors.errors.filter(
+        (err) => !err.msg.includes("unique"),
+      );
+    }
 
     if (!errors.isEmpty()) {
       const { gameId } = req.params;
@@ -123,8 +123,7 @@ const updateGamePost = [
         game,
         genres,
         developers,
-        action: `/update-game${gameId}`,
-        referer: req.body.referer,
+        action: `/game/update/${gameId}`,
         errors: errors.array(),
       });
     }
@@ -145,8 +144,7 @@ const updateGamePost = [
       price,
     );
 
-    // Sending user back to the page they were previously in
-    res.redirect(referer);
+    res.redirect("/game");
   },
 ];
 

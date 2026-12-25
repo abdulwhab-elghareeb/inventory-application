@@ -33,14 +33,13 @@ async function createDeveloperGet(req, res) {
     action: "/developer/new",
     developers,
     games,
-    referer: req.headers.referer,
   });
 }
 
 const createDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
-    const { developerName, developerIds, referer } = req.body;
+    const { developerName, developerIds } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -52,12 +51,11 @@ const createDeveloperPost = [
         action: "/developer/new",
         developers,
         games,
-        referer: req.body.referer,
         errors: errors.array(),
       });
     }
     await db.addDeveloper(developerName, developerIds);
-    res.redirect(referer);
+    res.redirect("/developer");
   },
 ];
 
@@ -78,7 +76,6 @@ async function updateDeveloperGet(req, res) {
     developerGames,
     developers,
     games,
-    referer: req.headers.referer,
   });
 }
 
@@ -86,15 +83,21 @@ const updateDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
     const { developerId } = req.params;
-    const { developerName, gameIds, referer } = req.body;
+    const { developerName, gameIds } = req.body;
+    const developer = await db.getDeveloper(developerId);
 
     const errors = validationResult(req);
-    // Ignore unique name error
-    errors.errors = errors.errors.filter((err) => !err.msg.includes("unique"));
+    // Ignore unique name error if names are the same
+    if (
+      developerName.toUpperCase() === developer.developer_name.toUpperCase()
+    ) {
+      errors.errors = errors.errors.filter(
+        (err) => !err.msg.includes("unique"),
+      );
+    }
 
     if (!errors.isEmpty()) {
-      const developer = await db.getDeveloper(developerId);
-      const developerDevelopers = await db.getDeveloperDevelopers(developerId);
+      const developerGames = await db.getDeveloperGames(developerId);
       const developers = await db.getAllDevelopers();
       const games = await db.getAllGames();
 
@@ -102,16 +105,15 @@ const updateDeveloperPost = [
         title: "Update Developer",
         action: `/developer/update/${developerId}`,
         developer,
-        developerDevelopers,
+        developerGames,
         developers,
         games,
-        referer: req.body.referer,
         errors: errors.array(),
       });
     }
 
     await db.updateDeveloper(developerId, developerName, gameIds);
-    res.redirect(referer);
+    res.redirect("/developer");
   },
 ];
 
