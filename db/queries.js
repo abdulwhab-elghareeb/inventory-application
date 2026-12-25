@@ -25,8 +25,9 @@ async function getAllGames() {
 
 async function getAllGenres() {
   const { rows } = await pool.query(
-    `SELECT genre.id, genre_name, COUNT(game_id) AS game_count FROM genre_games
-     RIGHT JOIN genre ON genre_id = genre.id
+    `SELECT genre.id, genre_name, COUNT(game_id) AS game_count, ARRAY_AGG(DISTINCT game_title) AS games FROM genre_games
+      JOIN genre ON genre_id = genre.id
+      JOIN game ON game_id = game.id
      GROUP BY genre.id, genre_name;
     `,
   );
@@ -35,8 +36,9 @@ async function getAllGenres() {
 
 async function getAllDevelopers() {
   const { rows } = await pool.query(
-    `SELECT developer.id, developer_name, COUNT(game_id) AS game_count FROM developer_games
-     RIGHT JOIN developer ON developer_id = developer.id
+    `SELECT developer.id, developer_name, COUNT(game_id) AS game_count, ARRAY_AGG(DISTINCT game_title) AS games FROM developer_games
+      JOIN developer ON developer_id = developer.id
+      JOIN game ON game_id = game.id
      GROUP BY developer.id, developer_name;
     `,
   );

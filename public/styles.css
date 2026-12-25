@@ -93,7 +93,7 @@ img {
   --border-radius: 0.5rem;
 
   scrollbar-width: thin;
-  scrollbar-color: var(--text-primary) var(--bg-primary);
+  scrollbar-color: var(--text-secondary) var(--bg-primary);
   scrollbar-gutter: stable;
 }
 
@@ -130,11 +130,13 @@ a {
 button,
 input,
 select,
-a {
+a,
+option {
   transition: opacity 200ms;
 
   &:hover {
-    opacity: 0.6;
+    opacity: 0.65;
+    z-index: inherit;
   }
 }
 
@@ -148,6 +150,7 @@ footer {
 header {
   position: sticky;
   top: 0;
+  z-index: 2;
   border-bottom: var(--border);
   background-color: var(--bg-primary);
 
@@ -172,16 +175,17 @@ footer {
   }
 }
 
-.indexLayout {
+.indexLayout,
+.dashboardLayout {
   display: grid;
   grid-template-columns: max-content 1fr;
   grid-auto-rows: max-content 1fr;
   grid-template-areas:
-    "search h1"
-    "search cards";
+    "links h1"
+    "links items";
 }
 
-.indexTitle {
+h1 {
   grid-area: h1;
   max-height: max-content;
   padding-block: 1.2rem;
@@ -194,13 +198,14 @@ footer {
 }
 
 .gameCards {
-  grid-area: cards;
+  grid-area: items;
   padding: 1rem;
 
   ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     place-items: center;
+    gap: 1rem;
   }
 
   li {
@@ -233,7 +238,7 @@ footer {
 }
 
 search {
-  grid-area: search;
+  grid-area: links;
 
   display: flex;
   flex-direction: column;
@@ -358,7 +363,6 @@ select {
   option {
     color: var(--text-primary);
     background-color: var(--bg-primary);
-    transition: opacity 200ms;
     padding: 0.5rem;
 
     &::checkmark {
@@ -369,10 +373,6 @@ select {
 
     &:checked::checkmark {
       content: url(./icons/check.svg);
-    }
-
-    &:hover {
-      opacity: 0.8;
     }
   }
 }
@@ -386,6 +386,7 @@ select {
   padding: 2rem;
 }
 
+/* Dashboard */
 .delete {
   background-color: transparent;
   border: none;
@@ -404,11 +405,10 @@ select {
 }
 
 .dashboardLayout {
-  display: grid;
-  grid-template-columns: max-content 1fr;
   gap: 2rem;
 
   nav {
+    grid-area: links;
     padding-block: 1rem;
     border-right: var(--border);
     padding-inline-end: 1rem;
@@ -424,6 +424,7 @@ select {
   }
 
   main {
+    grid-area: items;
     padding-block: 1rem;
 
     > ul {
@@ -449,14 +450,14 @@ select {
       max-height: 7rem;
     }
 
+    h2 {
+      font-weight: 400;
+    }
+
     .game {
       grid-area: game;
       display: flex;
       gap: 0.8rem;
-
-      h2 {
-        font-weight: 400;
-      }
 
       .price {
         color: var(--text-primary);
@@ -479,7 +480,8 @@ select {
       place-items: center;
     }
 
-    .category {
+    .category,
+    .games {
       grid-area: category;
       padding: 1rem;
       border: var(--border);
@@ -499,7 +501,7 @@ select {
     justify-content: center;
     border: var(--border);
     border-radius: var(--border-radius);
-    
+
     .icon {
       max-width: 2rem;
     }

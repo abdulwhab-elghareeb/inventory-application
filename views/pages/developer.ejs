@@ -1,5 +1,6 @@
 <%- include('../partials/header') %>
 <div class="dashboardLayout wrapper">
+  <h1><%= title %></h1>
   <%- include('../partials/dashboardLinks.ejs') %>
   <main>
     <% if(!developers.length) { %>
@@ -8,9 +9,17 @@
     <ul>
       <% for(const developer of developers) { %>
       <li>
-        <p><%= developer.developer_name %></p>
-        <p>Game Count: <%= developer.game_count %></p>
-        <%- include('../partials/control.ejs', {href: `/developer/update/${developer.id}`, action: `/developer/delete/${developer.id}`}) %>
+        <article>
+          <h2><span class="bold">Developer:
+            </span><%= developer.developer_name %></h2>
+          <div class="games">
+            <p><span class="bold">Games: </span>
+              <%= developer.games.join(", ") %>
+            </p>
+            <p><span class="bold">Total: </span> <%= developer.game_count %></p>
+          </div>
+          <%- include('../partials/control.ejs', {href: `/developer/update/${developer.id}`, action: `/developer/delete/${developer.id}`}) %>
+        </article>
       </li>
       <% } %>
     </ul>
