@@ -41,15 +41,7 @@
       <% for(const game of games) { %>
       <li>
         <article>
-          <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
-              alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover">
-          <h2>
-            <%= game.game_title %>
-          </h2>
-          <p class="price"><%= game.price %></p>
-          <time datetime="<%= game.release_date %>">
-            <%= game.release_date %>
-            <time />
+          <%- include("../partials/gameData.ejs", { game }) %>
         </article>
       </li>
       <% } %>

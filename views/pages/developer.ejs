@@ -1,23 +1,21 @@
 <%- include('../partials/header') %>
-<main>
-  <% if(!developers.length) { %>
-  <p>No developers found...</p>
-  <% } else { %>
-  <ul>
-  <% for(const developer of developers) { %>
-    <li>
-      <p><%= developer.developer_name %></p>
-      <p>Game Count: <%= developer.game_count %></p>
-      <div>
-        <form action="/developer/delete/<%= developer.id %>" method="POST">
-          <button>Delete</button>
-        </form>
-        <a href="/developer/update/<%= developer.id %>">Update</a>
-      </div>
-    </li>
+<div class="dashboardLayout wrapper">
+  <%- include('../partials/dashboardLinks.ejs') %>
+  <main>
+    <% if(!developers.length) { %>
+    <p>No developers found...</p>
+    <% } else { %>
+    <ul>
+      <% for(const developer of developers) { %>
+      <li>
+        <p><%= developer.developer_name %></p>
+        <p>Game Count: <%= developer.game_count %></p>
+        <%- include('../partials/control.ejs', {href: `/developer/update/${developer.id}`, action: `/developer/delete/${developer.id}`}) %>
+      </li>
+      <% } %>
+    </ul>
     <% } %>
-  </ul>
-  <% } %>
-  <a href="/developer/new">Add Developer</a>
-</main>
+    <%- include("../partials/add.ejs", { href: "/developer/new", alt: "Add Developer" }) %>
+  </main>
+</div>
 <%- include('../partials/footer') %>

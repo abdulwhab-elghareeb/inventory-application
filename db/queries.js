@@ -2,15 +2,23 @@ const pool = require("./pool");
 
 async function getAllGames() {
   const { rows } = await pool.query(`
-  SELECT
-    id,
-    game_title,
-    TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
-    cover_url,
-     price || '$' as price
-  FROM
-    game
-  ORDER BY id;
+    SELECT
+        game.id,
+        game_title, 
+        TO_CHAR(release_date, 'YYYY/MM/DD') AS release_date,
+        ARRAY_AGG(DISTINCT genre_name) AS genres,
+        ARRAY_AGG(DISTINCT developer_name) AS developers,
+        cover_url,
+         price || '$' as price
+    FROM game
+
+    LEFT JOIN genre_games gn_g ON game.id = gn_g.game_id
+    LEFT JOIN developer_games dev_g ON game.id = dev_g.game_id
+    LEFT JOIN genre ON genre.id = gn_g.genre_id
+    LEFT JOIN developer ON developer.id = dev_g.developer_id
+
+    GROUP BY game.id, game_title, release_date, cover_url, price
+    ORDER BY game.id;
     `);
   return rows;
 }

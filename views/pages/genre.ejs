@@ -1,23 +1,21 @@
 <%- include('../partials/header') %>
-<main>
-  <% if(!genres.length) { %>
-  <p>No genres found...</p>
-  <% } else { %>
-  <ul>
-  <% for(const genre of genres) { %>
-    <li>
-      <p><%= genre.genre_name %></p>
-      <p>Game Count: <%= genre.game_count %></p>
-      <div>
-        <form action="/genre/delete/<%= genre.id %>" method="POST">
-          <button>Delete</button>
-        </form>
-        <a href="/genre/update/<%= genre.id %>">Update</a>
-      </div>
-    </li>
+<div class="dashboardLayout wrapper">
+  <%- include('../partials/dashboardLinks.ejs') %>
+  <main>
+    <% if(!genres.length) { %>
+    <p>No genres found...</p>
+    <% } else { %>
+    <ul>
+      <% for(const genre of genres) { %>
+      <li>
+        <p><%= genre.genre_name %></p>
+        <p>Game Count: <%= genre.game_count %></p>
+        <%- include('../partials/control.ejs', {href: `/genre/update/${genre.id}`, action: `/genre/delete/${genre.id}`}) %>
+      </li>
+      <% } %>
+    </ul>
     <% } %>
-  </ul>
-  <% } %>
-  <a href="/genre/new">Add Genre</a>
-</main>
+    <%- include("../partials/add.ejs", { href: "/genre/new", alt: "Add Genre" }) %>
+  </main>
+</div>
 <%- include('../partials/footer') %>

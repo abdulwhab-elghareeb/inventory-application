@@ -77,10 +77,16 @@ ul {
   padding: 0;
 }
 
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 :root {
   --bg-primary: hsl(0, 0%, 10%);
   --text-primary: hsl(0, 0%, 90%);
-  --text-secondary: hsl(50, 71%, 85%);
+  --text-secondary: hsl(50, 71%, 92%);
   --link-active: hsl(197, 100%, 29%);
   --border-color: hsl(from var(--bg-primary) h s calc(l + 7));
   --border: 1px solid var(--border-color);
@@ -121,6 +127,17 @@ a {
   padding-inline: 1rem;
 }
 
+button,
+input,
+select,
+a {
+  transition: opacity 200ms;
+
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
 /* Index/Home Page */
 header,
 footer {
@@ -134,7 +151,7 @@ header {
   border-bottom: var(--border);
   background-color: var(--bg-primary);
 
-  nav {
+  nav > ul {
     display: flex;
     justify-content: space-between;
 
@@ -298,32 +315,29 @@ select {
   cursor: pointer;
 }
 
-form {
+form:not(:has(.delete)) {
   display: grid;
   gap: 1rem;
 }
 
 button {
-  margin-block-start: 0.5rem;
-  background-color: var(--text-secondary);
-  color: var(--bg-primary);
-  padding: 0.9rem;
+  &:not(.delete) {
+    margin-block-start: 0.5rem;
+    background-color: var(--text-secondary);
+    color: var(--bg-primary);
+    padding: 0.9rem;
+  }
 
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
 
-button,
+button:not(.delete),
 input,
 select {
   border: 1px solid hsl(from var(--border-color) h s calc(l + 20));
   border-radius: var(--border-radius);
   width: 100%;
-  transition: opacity 200ms;
-
-  &:hover {
-    opacity: 0.8;
-  }
 }
 
 select,
@@ -370,4 +384,124 @@ select {
   flex-direction: column;
   max-width: 700px;
   padding: 2rem;
+}
+
+.delete {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin-block-start: 0.3rem;
+
+  form:has(> &),
+  & {
+    max-width: max-content;
+    max-height: min-content;
+  }
+}
+
+.icon {
+  max-width: 1.5rem;
+}
+
+.dashboardLayout {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2rem;
+
+  nav {
+    padding-block: 1rem;
+    border-right: var(--border);
+    padding-inline-end: 1rem;
+    ul {
+      display: grid;
+      gap: 1rem;
+
+      li {
+        padding-block-end: 0.5rem;
+        border-bottom: var(--border);
+      }
+    }
+  }
+
+  main {
+    padding-block: 1rem;
+
+    > ul {
+      display: grid;
+      gap: 1rem;
+    }
+  }
+
+  article {
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    display: grid;
+    grid-template-areas:
+      "game control"
+      "category .";
+
+    gap: 1rem;
+
+    img:not(.icon) {
+      grid-area: img;
+      max-width: 5rem;
+      max-height: 7rem;
+    }
+
+    .game {
+      grid-area: game;
+      display: flex;
+      gap: 0.8rem;
+
+      h2 {
+        font-weight: 400;
+      }
+
+      .price {
+        color: var(--text-primary);
+        font-size: initial;
+      }
+
+      > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    .control {
+      place-self: self-start self-end;
+      grid-area: control;
+      max-width: max-content;
+      display: flex;
+      gap: 1rem;
+      place-items: center;
+    }
+
+    .category {
+      grid-area: category;
+      padding: 1rem;
+      border: var(--border);
+      border-radius: var(--border-color);
+    }
+
+    .bold {
+      font-weight: 500;
+    }
+  }
+
+  .add {
+    margin-top: 1rem;
+    display: flex;
+    width: 100%;
+    padding: 1rem;
+    justify-content: center;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    
+    .icon {
+      max-width: 2rem;
+    }
+  }
 }

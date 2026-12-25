@@ -1,0 +1,37 @@
+<%
+ const width = locals.dashboard ? "80" : "300";
+ const height = locals.dashboard ? "130" : "400";
+%>
+
+<div class="game">
+  <img src="<%= game.cover_url || "/imgs/placeholder.webp" %>"
+      alt="<%= game.game_title %> <% !game.cover_url && "placeholder "%>game cover"
+      height=<%= height %> width=<%= width %>>
+  <div>
+    <h2>
+      <% if(locals.dashboard) { %>
+         <span class="bold">Title:</span>
+      <% } %>
+      <%= game.game_title %>
+    </h2>
+    <p class="price">
+      <% if(locals.dashboard) { %>
+        <span class="bold">Price:</span>
+     <% } %>
+      <%= game.price %>
+    </p>
+    <time
+        datetime="<%= game.release_date %>">
+        <% if(locals.dashboard) { %>
+          <span class="bold">Release Date:</span>
+       <% } %>
+        <%= game.release_date %>
+    </time>
+  </div>
+</div>
+<% if(locals.dashboard) { %>
+<div class="category">
+  <p><span class="bold">Genres:</span> <%= game.genres.join(", ")%></p>
+  <p><span class="bold">Developers:</span> <%= game.developers.join(", ")%></p>
+</div>
+<% } %>
