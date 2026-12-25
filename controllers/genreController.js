@@ -31,14 +31,13 @@ async function createGenreGet(req, res) {
     title: "Add Genre",
     action: "/genre/new",
     games,
-    referer: req.headers.referer,
   });
 }
 
 const createGenrePost = [
   validateGenreFields,
   async (req, res) => {
-    const { genreName, gameIds, referer } = req.body;
+    const { genreName, gameIds } = req.body;
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -48,12 +47,12 @@ const createGenrePost = [
         title: "Add Genre",
         action: "/genre/new",
         games,
-        referer: req.body.referer,
+
         errors: errors.array(),
       });
     }
     await db.addGenre(genreName, gameIds);
-    res.redirect(referer);
+    res.redirect("/genre");
   },
 ];
 
@@ -72,7 +71,6 @@ async function updateGenreGet(req, res) {
     genre,
     genreGames,
     games,
-    referer: req.headers.referer,
   });
 }
 
@@ -80,7 +78,7 @@ const updateGenrePost = [
   validateGenreFields,
   async (req, res) => {
     const { genreId } = req.params;
-    const { genreName, gameIds, referer } = req.body;
+    const { genreName, gameIds } = req.body;
 
     const errors = validationResult(req);
     // Ignore unique name error
@@ -97,13 +95,12 @@ const updateGenrePost = [
         genre,
         genreGames,
         games,
-        referer: req.body.referer,
         errors: errors.array(),
       });
     }
 
     await db.updateGenre(genreId, genreName, gameIds);
-    res.redirect(referer);
+    res.redirect("/genre");
   },
 ];
 

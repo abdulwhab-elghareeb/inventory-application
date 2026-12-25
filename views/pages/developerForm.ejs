@@ -15,7 +15,7 @@
         <% for (const game of games) { %>
         <div>
           <option value="<%= game.id %>"
-              <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_title === game.game_title) ? "checked" : null %>>
+              <%= locals.developerGames && developerGames.some(developerGame => developerGame.id === game.id) ? "selected" : null %>>
             <%= game.game_title %></option>
         </div>
         <% } %>

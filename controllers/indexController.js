@@ -22,11 +22,11 @@ async function getGenreGames(req, res) {
   if (!games) throw new CustomNotFoundError("Game Not Found");
 
   const genres = await db.getAllGenres();
-  const genreName = (await db.getGenre(genreId)).genre_name;
+  const genre = await db.getGenre(genreId);
   const developers = await db.getAllDevelopers();
 
   res.render("./pages/index", {
-    title: `${genreName} Games`,
+    title: `${genre.genre_name} Games`,
     games,
     genres,
     developers,
@@ -41,11 +41,11 @@ async function getDeveloperGames(req, res) {
   if (!games) throw new CustomNotFoundError("Game Not Found");
 
   const developers = await db.getAllDevelopers();
-  const developerName = (await db.getDeveloper(developerId)).developer_name;
+  const developer = await db.getDeveloper(developerId);
   const genres = await db.getAllGenres();
 
   res.render("./pages/index", {
-    title: `${developerName} Games`,
+    title: `${developer.developer_name} Games`,
     games,
     developers,
     genres,

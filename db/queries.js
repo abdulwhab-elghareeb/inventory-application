@@ -26,8 +26,8 @@ async function getAllGames() {
 async function getAllGenres() {
   const { rows } = await pool.query(
     `SELECT genre.id, genre_name, COUNT(game_id) AS game_count, ARRAY_AGG(DISTINCT game_title) AS games FROM genre_games
-      JOIN genre ON genre_id = genre.id
-      JOIN game ON game_id = game.id
+     FULL JOIN genre ON genre_id = genre.id
+     FULL JOIN game ON game_id = game.id
      GROUP BY genre.id, genre_name;
     `,
   );
@@ -37,8 +37,8 @@ async function getAllGenres() {
 async function getAllDevelopers() {
   const { rows } = await pool.query(
     `SELECT developer.id, developer_name, COUNT(game_id) AS game_count, ARRAY_AGG(DISTINCT game_title) AS games FROM developer_games
-      JOIN developer ON developer_id = developer.id
-      JOIN game ON game_id = game.id
+      FULL JOIN developer ON developer_id = developer.id
+      FULL JOIN game ON game_id = game.id
      GROUP BY developer.id, developer_name;
     `,
   );
@@ -168,9 +168,9 @@ async function addGenresToGame(genreIds, gameId = null, gameTitle = null) {
       g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
     `;
 
-  genreIds.forEach(async (genreId) => {
+  await Promise.all(genreIds.map(async (genreId) => {
     await pool.query(SQL, [genreId, gameId || gameTitle]);
-  });
+  }));
 }
 
 async function addDevelopersToGame(
@@ -198,9 +198,9 @@ async function addDevelopersToGame(
       g.id FROM (SELECT id FROM game WHERE game_title = ($2)) g;
     `;
 
-  developerIds.forEach(async (developerId) => {
+  await Promise.all(developerIds.map(async (developerId) => {
     await pool.query(SQL, [developerId, gameId || gameTitle]);
-  });
+  }));
 }
 
 async function addGenre(name, gameIds) {
@@ -211,9 +211,9 @@ async function addGenre(name, gameIds) {
     [name],
   );
 
-  gameIds.forEach(async (gameId) => {
+  await Promise.all(gameIds.map(async (gameId) => {
     await addGenresToGame(rows[0].id, gameId);
-  });
+  }));
 }
 
 async function addDeveloper(name, gameIds) {
@@ -224,9 +224,9 @@ async function addDeveloper(name, gameIds) {
     [name],
   );
 
-  gameIds.forEach(async (gameId) => {
+  await Promise.all(gameIds.map(async (gameId) => {
     await addDevelopersToGame(rows[0].id, gameId);
-  });
+  }));
 }
 
 async function updateGame(
@@ -269,9 +269,9 @@ async function updateGenre(id, name, gameIds) {
   // Reset genre games
   await pool.query("DELETE FROM genre_games WHERE genre_id = ($1)", [id]);
 
-  gameIds.forEach(async (gameId) => {
+  await Promise.all(gameIds.map(async (gameId) => {
     await addGenresToGame(id, gameId);
-  });
+  }));
 }
 
 async function updateDeveloper(id, name, gameIds) {
@@ -287,9 +287,9 @@ async function updateDeveloper(id, name, gameIds) {
     id,
   ]);
 
-  gameIds.forEach(async (gameId) => {
+  await Promise.all(gameIds.map(async (gameId) => {
     await addDevelopersToGame(id, gameId);
-  });
+  }));
 }
 
 async function deleteGame(id) {

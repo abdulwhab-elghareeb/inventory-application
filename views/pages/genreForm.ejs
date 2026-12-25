@@ -15,13 +15,12 @@
         <% for (const game of games) { %>
         <div>
           <option value="<%= game.id %>"
-              <%= locals.genreGames && genreGames.some(genreGame => genreGame.game_title === game.game_title) ? "checked" : null %>>
+              <%= locals.genreGames && genreGames.some(genreGame => genreGame.id === game.id) ? "selected" : null %>>
             <%= game.game_title %></option>
         </div>
         <% } %>
       </select>
     </div>
-    <input type="hidden" name="referer" value="<%= referer %>">
     <button type="submit">Submit</button>
   </form>
 </main>
