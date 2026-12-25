@@ -14,7 +14,6 @@
       <select name="gameIds" id="gameIds" multiple size="1">
         <% for (const game of games) { %>
         <div>
-          <%= console.log(form.gameIds) %>
           <option value="<%= game.id %>"
               <%= locals.developerGames?.some(developerGame => developerGame.id === game.id) 
               || [locals.form?.gameIds].flat().some(gameId => parseInt(gameId) === game.id)  ? "selected" : null %>>
