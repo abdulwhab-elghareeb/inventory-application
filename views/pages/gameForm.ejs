@@ -5,7 +5,7 @@
     <div>
       <label for="gameTitle">Game Title</label>
       <input type="text" name="gameTitle" id="gameTitle" required
-          value="<%= locals.game && game.game_title %>" />
+          value="<%= locals.game?.game_title || locals.form?.gameTitle %>" />
       <%- include('../partials/formError.ejs', { field: "gameTitle" }) %>
     </div>
 
@@ -13,14 +13,14 @@
       <label for="price">Game Price</label>
       <input type="number" name="price" id="price" step=".01" min="0.99"
           max="700" required
-          value="<%= locals.game && game.price.slice(0, -1) %>" />
-      <%- include('../partials/formError.ejs', { field: "gameTitle" }) %>
+          value="<%= locals.game?.price.slice(0, -1) || locals.form?.price %>" />
+      <%- include('../partials/formError.ejs', { field: "price" }) %>
     </div>
 
     <div>
       <label for="releaseDate">Release Date</label>
       <input type="date" name="releaseDate" id="releaseDate"
-          value="<%= locals.game && game.release_date.replaceAll("/", "-") %>"
+          value="<%= locals.game?.release_date.replaceAll("/", "-") || locals.form?.releaseDate %>"
           required />
       <%- include('../partials/formError.ejs', { field: "releaseDate" }) %>
     </div>
@@ -31,7 +31,8 @@
         <% for (const dev of developers) { %>
         <div>
           <option value="<%= dev.id %>"
-              <%= locals.game && game.developers.includes(dev.developer_name) ? "selected" : null %>>
+              <%= locals.game?.developers.includes(dev.developer_name) ||
+              [locals.form?.developerIds].flat().some(id => parseInt(id) === dev.id) ? "selected" : null %>>
             <%= dev.developer_name %></option>
         </div>
         <% } %>
@@ -44,14 +45,13 @@
         <% for (const genre of genres) { %>
         <div>
           <option value="<%= genre.id %>"
-              <%= locals.game && game.genres.includes(genre.genre_name) ? "selected" : null %>>
+              <%= locals.game?.genres.includes(genre.genre_name) || [locals.form?.genreIds].flat().some(id => parseInt(id) === genre.id) ? "selected" : null %>>
             <%= genre.genre_name %></option>
         </div>
         <% } %>
       </select>
     </div>
     <button type="submit">Submit</button>
-    <input type="hidden" name="referer" value="<%= referer %>">
   </form>
 </main>
 <%- include('../partials/footer') %>

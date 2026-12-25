@@ -8,15 +8,15 @@ const validateGenreFields = [
     .trim()
     .customSanitizer((value) => value.replace(/\s+/g, " "))
     .notEmpty()
-    .withMessage("Genre name can not be empty")
+    .withMessage("Genre name can not be empty.")
     .isLength({ min: 2, max: 100 })
-    .withMessage("Length must be between 2 and 100 characters")
+    .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
       if (await db.doesGenreExist(value)) {
         throw new Error("Must be unique");
       }
     })
-    .withMessage("Genre name must be unique"),
+    .withMessage("Genre name must be unique."),
 ];
 
 async function getAllGenres(req, res) {
@@ -47,8 +47,8 @@ const createGenrePost = [
         title: "Add Genre",
         action: "/genre/new",
         games,
-
         errors: errors.array(),
+        form: req.body,
       });
     }
     await db.addGenre(genreName, gameIds);
@@ -89,7 +89,7 @@ const updateGenrePost = [
         (err) => !err.msg.includes("unique"),
       );
     }
-    
+
     if (!errors.isEmpty()) {
       const genreGames = await db.getGenreGames(genreId);
       const games = await db.getAllGames();
@@ -101,6 +101,7 @@ const updateGenrePost = [
         genreGames,
         games,
         errors: errors.array(),
+        form: req.body,
       });
     }
 

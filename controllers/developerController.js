@@ -8,15 +8,15 @@ const validateDeveloperFields = [
     .trim()
     .customSanitizer((value) => value.replace(/\s+/g, " "))
     .notEmpty()
-    .withMessage("Developer name can not be empty")
+    .withMessage("Developer name can not be empty.")
     .isLength({ min: 2, max: 100 })
-    .withMessage("Length must be between 2 and 100 characters")
+    .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
       if (await db.doesDeveloperExist(value)) {
         throw new Error("Must be unique");
       }
     })
-    .withMessage("Developer name must be unique"),
+    .withMessage("Developer name must be unique."),
 ];
 
 async function getAllDevelopers(req, res) {
@@ -39,7 +39,8 @@ async function createDeveloperGet(req, res) {
 const createDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
-    const { developerName, developerIds } = req.body;
+    let { developerName, gameIds } = req.body;
+    gameIds = [].concat(gameIds)
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -52,9 +53,10 @@ const createDeveloperPost = [
         developers,
         games,
         errors: errors.array(),
+        form: req.body,
       });
     }
-    await db.addDeveloper(developerName, developerIds);
+    await db.addDeveloper(developerName, gameIds);
     res.redirect("/developer");
   },
 ];
@@ -109,6 +111,7 @@ const updateDeveloperPost = [
         developers,
         games,
         errors: errors.array(),
+        form: req.body,
       });
     }
 

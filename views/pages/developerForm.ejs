@@ -5,7 +5,7 @@
     <div>
       <label for="developerName">Developer Name</label>
       <input type="text" name="developerName" id="developerName" required
-          value="<%= locals.developer && developer.developer_name %>" />
+          value="<%= locals.developer?.developer_name || locals.form?.developerName %>" />
       <%- include('../partials/formError.ejs', { field: "developerName" }) %>
     </div>
 
@@ -14,14 +14,15 @@
       <select name="gameIds" id="gameIds" multiple size="1">
         <% for (const game of games) { %>
         <div>
+          <%= console.log(form.gameIds) %>
           <option value="<%= game.id %>"
-              <%= locals.developerGames && developerGames.some(developerGame => developerGame.id === game.id) ? "selected" : null %>>
+              <%= locals.developerGames?.some(developerGame => developerGame.id === game.id) 
+              || [locals.form?.gameIds].flat().some(gameId => parseInt(gameId) === game.id)  ? "selected" : null %>>
             <%= game.game_title %></option>
         </div>
         <% } %>
       </select>
     </div>
-    <input type="hidden" name="referer" value="<%= referer %>">
     <button type="submit">Submit</button>
   </form>
 </main>

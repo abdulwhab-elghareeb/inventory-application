@@ -9,18 +9,18 @@ const validateGameFields = [
     .trim()
     .customSanitizer((value) => value.replace(/\s+/g, " "))
     .notEmpty()
-    .withMessage("Game Title can not be empty")
+    .withMessage("Game Title can not be empty.")
     .isLength({ min: 2, max: 100 })
-    .withMessage("Length must be between 2 and 100 characters")
+    .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
       if (await db.doesGameExist(value)) {
         throw new Error("Must be unique");
       }
     })
-    .withMessage("Game title must be unique"),
+    .withMessage("Game title must be unique."),
   body("releaseDate")
     .custom((value) => new Date() > new Date(value))
-    .withMessage("Must be a valid date"),
+    .withMessage("Must be a valid date."),
 ];
 
 async function getAllGames(req, res) {
@@ -125,6 +125,7 @@ const updateGamePost = [
         developers,
         action: `/game/update/${gameId}`,
         errors: errors.array(),
+        form: req.body,
       });
     }
 
