@@ -87,7 +87,7 @@ img {
   --bg-primary: hsl(0, 0%, 10%);
   --text-primary: hsl(0, 0%, 90%);
   --text-secondary: hsl(50, 71%, 92%);
-  --link-active: hsl(197, 100%, 29%);
+  --link-active: hsl(197, 100%, 79%);
   --border-color: hsl(from var(--bg-primary) h s calc(l + 7));
   --border: 1px solid var(--border-color);
   --border-radius: 0.5rem;

@@ -1,7 +1,7 @@
 <%- include('../partials/header') %>
 <div class="dashboardLayout wrapper">
   <h1><%= title %></h1>
-  <%- include('../partials/dashboardLinks.ejs') %>
+  <%- include('../partials/dashboardLinks.ejs', {isGameActive: true}) %>
   <main>
     <% if (!games.length) { %>
     <p>No games found</p>

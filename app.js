@@ -19,7 +19,6 @@ app.use("/developer", developerRouter);
 app.use("/", indexRouter);
 
 app.get("/{*splat}", (req, res) => {
-  console.log(req.url)
   throw new CustomNotFoundError("This Route Doesn't exist");
 });
 

@@ -1,7 +1,7 @@
 <%- include('../partials/header') %>
 <div class="dashboardLayout wrapper">
   <h1><%= title %></h1>
-  <%- include('../partials/dashboardLinks.ejs') %>
+  <%- include('../partials/dashboardLinks.ejs', {isGenreActive: true}) %>
   <main>
     <% if(!genres.length) { %>
     <p>No genres found...</p>
@@ -12,7 +12,8 @@
         <article>
           <h2><span class="bold">Genre: </span><%= genre.genre_name %></h2>
           <div class="games">
-            <p><span class="bold">Games: </span> <%= genre.games.join(", ") || "N/A"%></p>
+            <p><span class="bold">Games: </span>
+              <%= genre.games.join(", ") || "N/A"%></p>
             <p><span class="bold">Total: </span> <%= genre.game_count %></p>
           </div>
           <%- include('../partials/control.ejs', {href: `/genre/update/${genre.id}`, action: `/genre/delete/${genre.id}`}) %>

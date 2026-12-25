@@ -30,6 +30,7 @@ async function getGenreGames(req, res) {
     games,
     genres,
     developers,
+    activeGenreId: parseInt(genreId),
   });
 }
 
@@ -48,6 +49,7 @@ async function getDeveloperGames(req, res) {
     games,
     developers,
     genres,
+    activeDeveloperId: parseInt(developerId),
   });
 }
 

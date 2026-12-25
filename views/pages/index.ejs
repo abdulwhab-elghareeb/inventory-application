@@ -1,15 +1,18 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header', { isHomeActive: true }) %>
 <div class="indexLayout wrapper">
   <h1 class="indexTitle"><%= title %></h1>
   <search>
-    <a href="/">All Games</a>
+    <a href="/"
+        class=<%= !locals.activeGenreId && !locals.activeDeveloperId ? "active" : null %>>
+      All Games</a>
     <% if(locals.genres && genres.length) { %>
     <div>
       <h3>Genres</h3>
       <ul>
         <% for(genre of genres) { %>
         <li>
-          <a href="/genre<%= genre.id %>">
+          <a href="/genre<%= genre.id %>"
+              class=<%= locals.activeGenreId === genre.id ? "active" : null %>>
             <%= genre.genre_name %>
           </a>
         </li>
@@ -23,7 +26,8 @@
       <ul>
         <% for(developer of developers) { %>
         <li>
-          <a href="/developer<%= developer.id %>">
+          <a href="/developer<%= developer.id %>"
+              class=<%= locals.activeDeveloperId === developer.id? "active" : null %>>
             <%= developer.developer_name %>
           </a>
         </li>

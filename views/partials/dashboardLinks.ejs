@@ -1,13 +1,13 @@
 <nav class="dashboardLinks">
   <ul>
     <li>
-      <a href="/game">Games</a>
+      <a href="/game" class=<%= locals.isGameActive && "active" %>>Games</a>
     </li>
     <li>
-      <a href="/genre">Genres</a>
+      <a href="/genre" class=<%= locals.isGenreActive && "active" %>>Genres</a>
     </li>
     <li>
-      <a href="/developer">Developers</a>
+      <a href="/developer" class=<%= locals.isDeveloperActive && "active" %>>Developers</a>
     </li>
   </ul>
 </nav>

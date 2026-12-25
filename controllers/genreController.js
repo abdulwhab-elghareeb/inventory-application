@@ -59,7 +59,6 @@ const createGenrePost = [
 
 async function updateGenreGet(req, res) {
   const { genreId } = req.params;
-  console.log(genreId);
   handleInvalidId(genreId, "/update/");
   const genre = await db.getGenre(genreId);
   if (!genre) throw new CustomNotFoundError("Genre Not Found");

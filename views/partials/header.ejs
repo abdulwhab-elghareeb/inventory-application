@@ -13,10 +13,12 @@
       <nav class="wrapper">
         <ul>
           <li>
-            <a href="/">Home</a>
+            <a href="/"
+                class=<%= locals.isHomeActive ? "active" : null %>>Home</a>
           </li>
           <li>
-            <a href="/game">Dashboard</a>
+            <a href="/game"
+                class=<%= !locals.isHomeActive ? "active" : null %>>Dashboard</a>
           </li>
         </ul>
       </nav>
