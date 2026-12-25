@@ -93,7 +93,7 @@ async function getGame(gameId) {
     LEFT JOIN developer ON developer.id = dev_g.developer_id
 
     WHERE game.id = ($1)
-    GROUP BY game_title, release_date, cover_url;
+    GROUP BY game_title, release_date, cover_url, price;
     `,
     [gameId],
   );

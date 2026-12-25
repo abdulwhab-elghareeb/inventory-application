@@ -48,7 +48,7 @@ async function createGameGet(req, res) {
 const createGamePost = [
   validateGameFields,
   async (req, res) => {
-    const { gameTitle, releaseDate, developers, genreIds, price, referer } =
+    const { gameTitle, releaseDate, developerIds, genreIds, price, referer } =
       req.body;
 
     const errors = validationResult(req);
@@ -70,7 +70,7 @@ const createGamePost = [
     await db.addGame(
       gameTitle,
       releaseDate,
-      developers,
+      developerIds,
       genreIds,
       cover,
       price,
@@ -104,8 +104,9 @@ const updateGamePost = [
   validateGameFields,
   async (req, res) => {
     const { gameId } = req.params;
-    const { gameTitle, releaseDate, developers, genreIds, price, referer } =
+    const { gameTitle, releaseDate, developerIds, genreIds, price, referer } =
       req.body;
+
     const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
@@ -138,7 +139,7 @@ const updateGamePost = [
       gameId,
       gameTitle,
       releaseDate,
-      developers,
+      developerIds,
       genreIds,
       cover,
       price,

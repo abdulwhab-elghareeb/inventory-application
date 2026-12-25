@@ -1,5 +1,5 @@
 <%- include('../partials/header') %>
-<div class="indexLayout">
+<div class="indexLayout wrapper">
   <h1 class="indexTitle"><%= title %></h1>
   <search>
     <a href="/">All Games</a>
@@ -36,7 +36,7 @@
     <% if (!games.length) { %>
     <p>No games found</p>
     <% } else {%>
-     <p class="gameCount">Count <%= games.length %></p>
+    <p class="gameCount">Count <%= games.length %></p>
     <ul>
       <% for(const game of games) { %>
       <li>
