@@ -10,28 +10,29 @@
   <div>
     <h2>
       <% if(locals.dashboard) { %>
-         <span class="bold">Title:</span>
+      <span class="bold">Title:</span>
       <% } %>
       <%= game.game_title %>
     </h2>
     <p class="price">
       <% if(locals.dashboard) { %>
-        <span class="bold">Price:</span>
-     <% } %>
+      <span class="bold">Price:</span>
+      <% } %>
       <%= game.price %>
     </p>
-    <time
-        datetime="<%= game.release_date %>">
-        <% if(locals.dashboard) { %>
-          <span class="bold">Release Date:</span>
-       <% } %>
-        <%= game.release_date %>
+    <time datetime="<%= game.release_date %>">
+      <% if(locals.dashboard) { %>
+      <span class="bold">Release Date:</span>
+      <% } %>
+      <%= game.release_date %>
     </time>
   </div>
 </div>
 <% if(locals.dashboard) { %>
 <div class="category">
-  <p><span class="bold">Genres:</span> <%= game.genres.join(", ") || "N/A" %></p>
-  <p><span class="bold">Developers:</span> <%= game.developers.join(", ") || "N/A" %></p>
+  <p><span class="bold">Genres:</span> <%= game.genres.join(", ") || "N/A" %>
+  </p>
+  <p><span class="bold">Developers:</span>
+    <%= game.developers.join(", ") || "N/A" %></p>
 </div>
 <% } %>
