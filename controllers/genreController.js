@@ -1,5 +1,6 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
+const dev = require("../db/queries/Developer")
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
 

@@ -1,5 +1,6 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
+const dev = require("../db/queries/Developer");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
 
@@ -12,7 +13,7 @@ const validateDeveloperFields = [
     .isLength({ min: 2, max: 100 })
     .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
-      if (await db.doesDeveloperExist(value)) {
+      if (await dev.doesDeveloperExist(value)) {
         throw new Error("Must be unique");
       }
     })
@@ -20,12 +21,12 @@ const validateDeveloperFields = [
 ];
 
 async function getAllDevelopers(req, res) {
-  const developers = await db.getAllDevelopers();
+  const developers = await dev.getAllDevelopers();
   res.render("./pages/developer", { title: "Developers", developers });
 }
 
 async function createDeveloperGet(req, res) {
-  const developers = await db.getAllDevelopers();
+  const developers = await dev.getAllDevelopers();
   const games = await db.getAllGames();
 
   res.render("./pages/developerForm", {
@@ -40,11 +41,11 @@ const createDeveloperPost = [
   validateDeveloperFields,
   async (req, res) => {
     let { developerName, gameIds } = req.body;
-    gameIds = [].concat(gameIds)
+    gameIds = [].concat(gameIds);
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      const developers = await db.getAllDevelopers();
+      const developers = await dev.getAllDevelopers();
       const games = await db.getAllGames();
 
       return res.status(400).render("./pages/developerForm", {
@@ -56,7 +57,7 @@ const createDeveloperPost = [
         form: req.body,
       });
     }
-    await db.addDeveloper(developerName, gameIds);
+    await dev.addDeveloper(developerName, gameIds);
     res.redirect("/developer");
   },
 ];
@@ -64,11 +65,11 @@ const createDeveloperPost = [
 async function updateDeveloperGet(req, res) {
   const { developerId } = req.params;
   handleInvalidId(developerId, "/update/");
-  const developer = await db.getDeveloper(developerId);
+  const developer = await dev.getDeveloperById(developerId);
   if (!developer) throw new CustomNotFoundError("Developer Not Found");
 
-  const developerGames = await db.getDeveloperGames(developerId);
-  const developers = await db.getAllDevelopers();
+  const developerGames = await dev.getDeveloperGames(developerId);
+  const developers = await dev.getAllDevelopers();
   const games = await db.getAllGames();
 
   res.render("./pages/developerForm", {
@@ -86,7 +87,7 @@ const updateDeveloperPost = [
   async (req, res) => {
     const { developerId } = req.params;
     const { developerName, gameIds } = req.body;
-    const developer = await db.getDeveloper(developerId);
+    const developer = await dev.getDeveloperById(developerId);
 
     const errors = validationResult(req);
     // Ignore unique name error if names are the same
@@ -99,8 +100,8 @@ const updateDeveloperPost = [
     }
 
     if (!errors.isEmpty()) {
-      const developerGames = await db.getDeveloperGames(developerId);
-      const developers = await db.getAllDevelopers();
+      const developerGames = await dev.getDeveloperGames(developerId);
+      const developers = await dev.getAllDevelopers();
       const games = await db.getAllGames();
 
       return res.status(400).render("./pages/developerForm", {
@@ -115,7 +116,7 @@ const updateDeveloperPost = [
       });
     }
 
-    await db.updateDeveloper(developerId, developerName, gameIds);
+    await dev.updateDeveloper(developerId, developerName, gameIds);
     res.redirect("/developer");
   },
 ];
@@ -125,7 +126,7 @@ async function deleteDeveloperPost(req, res) {
 
   handleInvalidId(developerId, "/delete");
 
-  await db.deleteDeveloper(parseInt(developerId));
+  await dev.deleteDeveloper(parseInt(developerId));
   res.redirect(req.headers.referer);
 }
 

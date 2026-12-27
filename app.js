@@ -22,6 +22,8 @@ app.get("/{*splat}", (req, res) => {
   throw new CustomNotFoundError("This Route Doesn't exist");
 });
 
+console.log(process.env.DATABASE_URL)
+
 app.use((err, req, res, next) => {
   console.error(err);
   res

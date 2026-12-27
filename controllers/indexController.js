@@ -1,11 +1,12 @@
 const db = require("../db/queries");
+const dev = require("../db/queries/Developer");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
 
 async function getAllGames(req, res) {
   const games = await db.getAllGames();
   const genres = await db.getAllGenres();
-  const developers = await db.getAllDevelopers();
+  const developers = await dev.getAllDevelopers();
 
   res.render("./pages/index", {
     title: "Games",
@@ -23,7 +24,7 @@ async function getGenreGames(req, res) {
 
   const genres = await db.getAllGenres();
   const genre = await db.getGenre(genreId);
-  const developers = await db.getAllDevelopers();
+  const developers = await dev.getAllDevelopers();
 
   res.render("./pages/index", {
     title: `${genre.genre_name} Games`,
@@ -37,11 +38,11 @@ async function getGenreGames(req, res) {
 async function getDeveloperGames(req, res) {
   const { developerId } = req.params;
   handleInvalidId(developerId, "/");
-  const games = await db.getDeveloperGames(developerId);
+  const games = await dev.getDeveloperGames(developerId);
   if (!games) throw new CustomNotFoundError("Game Not Found");
 
-  const developers = await db.getAllDevelopers();
-  const developer = await db.getDeveloper(developerId);
+  const developers = await dev.getAllDevelopers();
+  const developer = await dev.getDeveloperById(developerId);
   const genres = await db.getAllGenres();
 
   res.render("./pages/index", {
