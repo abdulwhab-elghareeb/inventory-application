@@ -77,6 +77,12 @@ class Query {
     return this;
   }
 
+  orderBy(column, { order = "" } = {}) {
+    const sql = `ORDER BY ${column} ${order}`;
+    this.#joinQuery(sql);
+    return this;
+  }
+
   update(columns, values, table) {
     columns = Query.convertToArray(columns);
     values = Query.convertToArray(values);

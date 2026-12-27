@@ -96,12 +96,4 @@ class Genre {
   }
 }
 
-module.exports = {
-  getAllGenres,
-  getGenreById,
-  getGenreGames,
-  addGenre,
-  updateGenre,
-  deleteGenre,
-  doesGenreExist,
-} = new Genre();
+module.exports = new Genre();

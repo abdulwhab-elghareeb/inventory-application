@@ -94,7 +94,7 @@ async function getGame(gameId) {
         ARRAY_AGG(DISTINCT genre_name) AS genres,
         ARRAY_AGG(DISTINCT developer_name) AS developers,
         cover_url,
-         price || '$' as price
+        price || '$' as price
     FROM game
 
     LEFT JOIN genre_games gn_g ON game.id = gn_g.game_id

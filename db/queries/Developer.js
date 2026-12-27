@@ -96,12 +96,4 @@ class Developer {
   }
 }
 
-module.exports = {
-  getAllDevelopers,
-  getDeveloperById,
-  getDeveloperGames,
-  addDeveloper,
-  updateDeveloper,
-  deleteDeveloper,
-  doesDeveloperExist,
-} = new Developer();
+module.exports = new Developer();

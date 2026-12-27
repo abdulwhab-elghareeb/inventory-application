@@ -1,7 +1,7 @@
 const { body, validationResult } = require("express-validator");
-const db = require("../db/queries");
-const devDB = require("../db/queries/Developer")
-const genre = require("../db/queries/Genre")
+const gameQueries = require("../db/queries/Game");
+const devQueries = require("../db/queries/Developer");
+const genreQueries = require("../db/queries/Genre");
 
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
@@ -16,7 +16,7 @@ const validateGameFields = [
     .isLength({ min: 2, max: 100 })
     .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
-      if (await db.doesGameExist(value)) {
+      if (await gameQueries.doesGameExist(value)) {
         throw new Error("Must be unique");
       }
     })
@@ -27,7 +27,7 @@ const validateGameFields = [
 ];
 
 async function getAllGames(req, res) {
-  const games = await db.getAllGames();
+  const games = await gameQueries.getAllGames();
 
   res.render("./pages/game", {
     title: "Games",
@@ -36,8 +36,8 @@ async function getAllGames(req, res) {
 }
 
 async function createGameGet(req, res) {
-  const genres = await genre.getAllGenres();
-  const developers = await devDB.getAllDevelopers();
+  const genres = await genreQueries.getAllGenres();
+  const developers = await devQueries.getAllDevelopers();
 
   res.render("./pages/gameForm", {
     title: "New Game",
@@ -54,8 +54,8 @@ const createGamePost = [
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      const genres = await genre.getAllGenres();
-      const developers = await devDB.getAllDevelopers();
+      const genres = await genreQueries.getAllGenres();
+      const developers = await devQueries.getAllDevelopers();
 
       return res.status(400).render("./pages/gameForm", {
         title: "New Game",
@@ -68,13 +68,13 @@ const createGamePost = [
     }
 
     const cover = await fetchCoverFromIGDB(gameTitle);
-    await db.addGame(
+    await gameQueries.addGame(
       gameTitle,
       releaseDate,
-      developerIds,
-      genreIds,
       cover,
       price,
+      developerIds,
+      genreIds,
     );
 
     res.redirect("/game");
@@ -84,11 +84,11 @@ const createGamePost = [
 async function updateGameGet(req, res) {
   const { gameId } = req.params;
   handleInvalidId(gameId, "/update");
-  const game = await db.getGame(parseInt(gameId));
+  const game = await gameQueries.getGameById(parseInt(gameId));
   if (!game) throw new CustomNotFoundError("Game Not Found");
 
-  const genres = await genre.getAllGenres();
-  const developers = await devDB.getAllDevelopers();
+  const genres = await genreQueries.getAllGenres();
+  const developers = await devQueries.getAllDevelopers();
 
   res.render("./pages/gameForm", {
     title: "Update Game",
@@ -104,8 +104,8 @@ const updateGamePost = [
   async (req, res) => {
     const { gameId } = req.params;
     const { gameTitle, releaseDate, developerIds, genreIds, price } = req.body;
+    const game = await gameQueries.getGameById(parseInt(gameId));
 
-    const game = await db.getGame(parseInt(gameId));
 
     const errors = validationResult(req);
 
@@ -118,8 +118,8 @@ const updateGamePost = [
 
     if (!errors.isEmpty()) {
       const { gameId } = req.params;
-      const genres = await genre.getAllGenres();
-      const developers = await devDB.getAllDevelopers();
+      const genres = await genreQueries.getAllGenres();
+      const developers = await devQueries.getAllDevelopers();
 
       return res.status(400).render("./pages/gameForm", {
         title: "Update Game",
@@ -138,14 +138,14 @@ const updateGamePost = [
         ? game.cover_url
         : await fetchCoverFromIGDB(gameTitle);
 
-    await db.updateGame(
+    await gameQueries.updateGame(
       gameId,
       gameTitle,
       releaseDate,
-      developerIds,
-      genreIds,
       cover,
       price,
+      developerIds,
+      genreIds,
     );
 
     res.redirect("/game");
@@ -154,7 +154,7 @@ const updateGamePost = [
 
 async function deleteGamePost(req, res) {
   const { gameId } = req.params;
-  await db.deleteGame(parseInt(gameId));
+  await gameQueries.deleteGame(parseInt(gameId));
 
   res.redirect(req.headers.referer);
 }
