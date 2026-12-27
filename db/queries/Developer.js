@@ -1,8 +1,6 @@
 const Query = require("./Query");
 
-class Developer extends Database {
-  table = "developer";
-
+class Developer {
   async getDeveloperById(id) {
     const sql = new Query().select(["*"], "developer").where(`id = ($1)`);
     return (await sql.run(id))[0];

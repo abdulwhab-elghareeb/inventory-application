@@ -1,6 +1,8 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
-const dev = require("../db/queries/Developer")
+const devDB = require("../db/queries/Developer")
+const genre = require("../db/queries/Genre")
+
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
 const fetchCoverFromIGDB = require("../utils/fetchCoverFromIGDB");
@@ -34,8 +36,8 @@ async function getAllGames(req, res) {
 }
 
 async function createGameGet(req, res) {
-  const genres = await db.getAllGenres();
-  const developers = await dev.getAllDevelopers();
+  const genres = await genre.getAllGenres();
+  const developers = await devDB.getAllDevelopers();
 
   res.render("./pages/gameForm", {
     title: "New Game",
@@ -52,8 +54,8 @@ const createGamePost = [
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      const genres = await db.getAllGenres();
-      const developers = await dev.getAllDevelopers();
+      const genres = await genre.getAllGenres();
+      const developers = await devDB.getAllDevelopers();
 
       return res.status(400).render("./pages/gameForm", {
         title: "New Game",
@@ -85,8 +87,8 @@ async function updateGameGet(req, res) {
   const game = await db.getGame(parseInt(gameId));
   if (!game) throw new CustomNotFoundError("Game Not Found");
 
-  const genres = await db.getAllGenres();
-  const developers = await dev.getAllDevelopers();
+  const genres = await genre.getAllGenres();
+  const developers = await devDB.getAllDevelopers();
 
   res.render("./pages/gameForm", {
     title: "Update Game",
@@ -116,8 +118,8 @@ const updateGamePost = [
 
     if (!errors.isEmpty()) {
       const { gameId } = req.params;
-      const genres = await db.getAllGenres();
-      const developers = await dev.getAllDevelopers();
+      const genres = await genre.getAllGenres();
+      const developers = await devDB.getAllDevelopers();
 
       return res.status(400).render("./pages/gameForm", {
         title: "Update Game",

@@ -1,6 +1,6 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
-const dev = require("../db/queries/Developer")
+const genreDB = require("../db/queries/Genre");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 const handleInvalidId = require("../utils/handleInvalidId");
 
@@ -13,7 +13,7 @@ const validateGenreFields = [
     .isLength({ min: 2, max: 100 })
     .withMessage("Length must be between 2 and 100 characters.")
     .custom(async (value) => {
-      if (await db.doesGenreExist(value)) {
+      if (await genreDB.doesGenreExist(value)) {
         throw new Error("Must be unique");
       }
     })
@@ -21,7 +21,7 @@ const validateGenreFields = [
 ];
 
 async function getAllGenres(req, res) {
-  const genres = await db.getAllGenres();
+  const genres = await genreDB.getAllGenres();
   res.render("./pages/genre", { title: "Genres", genres });
 }
 
@@ -52,7 +52,7 @@ const createGenrePost = [
         form: req.body,
       });
     }
-    await db.addGenre(genreName, gameIds);
+    await genreDB.addGenre(genreName, gameIds);
     res.redirect("/genre");
   },
 ];
@@ -60,10 +60,10 @@ const createGenrePost = [
 async function updateGenreGet(req, res) {
   const { genreId } = req.params;
   handleInvalidId(genreId, "/update/");
-  const genre = await db.getGenre(genreId);
+  const genre = await genreDB.getGenreById(genreId);
   if (!genre) throw new CustomNotFoundError("Genre Not Found");
 
-  const genreGames = await db.getGenreGames(genreId);
+  const genreGames = await genreDB.getGenreGames(genreId);
   const games = await db.getAllGames();
 
   res.render("./pages/genreForm", {
@@ -80,7 +80,7 @@ const updateGenrePost = [
   async (req, res) => {
     const { genreId } = req.params;
     const { genreName, gameIds } = req.body;
-    const genre = await db.getGenre(genreId);
+    const genre = await genreDB.getGenreById(genreId);
 
     const errors = validationResult(req);
 
@@ -92,7 +92,7 @@ const updateGenrePost = [
     }
 
     if (!errors.isEmpty()) {
-      const genreGames = await db.getGenreGames(genreId);
+      const genreGames = await genreDB.getGenreGames(genreId);
       const games = await db.getAllGames();
 
       return res.status(400).render("./pages/genreForm", {
@@ -106,7 +106,7 @@ const updateGenrePost = [
       });
     }
 
-    await db.updateGenre(genreId, genreName, gameIds);
+    await genreDB.updateGenre(genreId, genreName, gameIds);
     res.redirect("/genre");
   },
 ];
@@ -116,7 +116,7 @@ async function deleteGenrePost(req, res) {
 
   handleInvalidId(genreId, "/delete");
 
-  await db.deleteGenre(parseInt(genreId));
+  await genreDB.deleteGenre(parseInt(genreId));
   res.redirect(req.headers.referer);
 }
 
